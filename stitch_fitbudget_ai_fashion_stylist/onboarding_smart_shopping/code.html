@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX - Seamless Acquisition</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#5e5e5e",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-primary": "#303030",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-fixed": "#23005c",
+                        "on-surface-variant": "#cfc4c5",
+                        "primary-container": "#000000",
+                        "on-secondary-container": "#b4b5b5",
+                        "surface-container-highest": "#353535",
+                        "surface-bright": "#393939",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary": "#2f3131",
+                        "secondary-container": "#454747",
+                        "on-error": "#690005",
+                        "secondary": "#c6c6c7",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-tint": "#c6c6c6",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#131313",
+                        "surface-container": "#20201f",
+                        "on-tertiary-container": "#8556f0",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-primary-container": "#757575",
+                        "primary": "#c6c6c6",
+                        "surface-variant": "#353535",
+                        "inverse-on-surface": "#313030",
+                        "surface": "#131313",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-tertiary": "#3c0091",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131313",
+                        "tertiary-container": "#000000",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed": "#e2e2e2",
+                        "on-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "outline-variant": "#4c4546",
+                        "outline": "#988e90",
+                        "tertiary": "#d0bcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "1rem",
+                        "gutter": "1.5rem",
+                        "container-margin": "2rem",
+                        "stack-md": "2rem",
+                        "stack-lg": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-border-glow {
+            position: relative;
+        }
+        .gradient-border-glow::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            z-index: -1;
+            border-radius: inherit;
+        }
+        .ai-pulse {
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.2);
+            animation: pulse 3s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-hidden">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-on-surface md:font-display-lg md:text-display-lg">VOX</h1>
+<div class="w-10 h-10 rounded-full border border-white/20 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a stylish person with clean, minimalist features against a dark, cinematic background. The lighting is low-key and dramatic, highlighting sharp contours and high-fashion aesthetics. The overall mood is sophisticated, exclusive, and perfectly aligned with a luxury digital couture brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFnAjg_BFEnKz-uIEXRuWdDjzvUVEYspNs-SMJEAkuKHAk2H2lUm9gr9s5cBhLC1CLAySMli7tbwq6CP3G40iuR4k9NZvUQhMPifg0h6u-SFybV3xd1RKx5izeTLL8LzsllkhzsNv03iaKV7cDVm26JQ1bI8WkcwGKTKpyjLox_uGxyKnPMEODrjRW4bEvI7SuIerMWIo8E2oJYg9I9bvunOlPa8jpT4QYmFaTsqYo96hiAUOCQL2zv8sIfcOggP5hspjB-VXP8zJs"/>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center pt-24 pb-32 px-container-margin relative">
+<!-- Background Visual -->
+<div class="absolute inset-0 z-0 opacity-40">
+<img class="w-full h-full object-cover grayscale" data-alt="A high-end, minimalist luxury boutique interior featuring clean architectural lines and soft, diffused spotlighting. The color palette is strictly monochrome with deep blacks and luminous grays. There are sleek metal racks holding high-fashion garments, creating an atmosphere of exclusivity and quiet luxury, perfectly capturing a visionary digital couture aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtfTyaEvilg96BXrvxy7RcP_HaHA9MJOUXJf0geb5EeDCHyqlm1c5e5DVxyU45u3zXyQud1zuOkY51bmCQZdM5rCgwaaFb0ZqU7-TRtkiUQM21NpdACZ3hsowR6o3DTSqAJHCBAENIpoF2BefE9lZ1lvGcRcXgRwYvTXQrVKha5Zt2NfbC-IJaryoSXxu70wEAuqoAXwQoA2r82twDBGn_mJQbpbRWEf8ZJisuZw2vY4d9Z18Qhd9KZLUwtKAlXh7XG0HHQ79YQtCp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<!-- Onboarding Card -->
+<div class="z-10 w-full max-w-lg glass-card rounded-xl p-8 flex flex-col items-center text-center gradient-border-glow">
+<!-- Acquisition Icon/Visual -->
+<div class="mb-stack-md relative">
+<div class="w-24 h-24 rounded-full flex items-center justify-center bg-surface-container-lowest border border-white/10 shadow-[0_0_30px_rgba(133,86,240,0.15)]">
+<span class="material-symbols-outlined text-on-tertiary-container !text-5xl" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<!-- Success Pulse Overlay -->
+<div class="absolute -top-2 -right-2 bg-on-tertiary-container text-white w-8 h-8 rounded-full flex items-center justify-center border-2 border-background ai-pulse">
+<span class="material-symbols-outlined !text-sm">check</span>
+</div>
+</div>
+<!-- Headlines -->
+<h2 class="font-headline-md text-headline-md mb-stack-sm text-on-surface">Seamless Acquisition</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed max-w-md mx-auto">
+                Elevate your journey with <span class="text-on-surface font-semibold italic">Smart Shopping</span>. Experience effortless integration with premium retailers and real-time AI tracking for ultimate garment availability.
+            </p>
+<!-- Feature Chips -->
+<div class="flex flex-wrap justify-center gap-3 mt-stack-md">
+<div class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-label-sm uppercase tracking-widest text-outline">Direct Checkout</div>
+<div class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-label-sm uppercase tracking-widest text-outline">Stock Alerts</div>
+<div class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-label-sm uppercase tracking-widest text-outline">Curated Global Logistics</div>
+</div>
+<!-- Progress Indicators -->
+<div class="flex items-center gap-3 mt-stack-lg">
+<div class="w-1.5 h-1.5 rounded-full bg-outline/30"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline/30"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline/30"></div>
+<div class="w-8 h-1.5 rounded-full bg-on-tertiary-container shadow-[0_0_10px_rgba(133,86,240,0.5)]"></div>
+</div>
+<!-- Primary Action -->
+<button class="mt-stack-lg w-full bg-on-surface text-background font-bold py-5 rounded-lg hover:opacity-90 transition-all scale-100 hover:scale-[1.02] active:scale-[0.98] tracking-widest uppercase text-label-sm">
+                Get Started
+            </button>
+<button class="mt-stack-sm text-outline hover:text-on-surface-variant transition-colors text-label-sm uppercase tracking-widest">
+                Review My Preferences
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Mock (Suppressed for focused onboarding as per UX Goal) -->
+<!-- But we maintain the placeholder logic for structure if needed later -->
+<script>
+        // Micro-interaction for the "Get Started" button
+        const startBtn = document.querySelector('button.bg-on-surface');
+        startBtn.addEventListener('mouseenter', () => {
+            startBtn.classList.add('shadow-[0_0_25px_rgba(255,255,255,0.2)]');
+        });
+        startBtn.addEventListener('mouseleave', () => {
+            startBtn.classList.remove('shadow-[0_0_25px_rgba(255,255,255,0.2)]');
+        });
+
+        // Interactive "Shopping Cart" subtle drift
+        const iconContainer = document.querySelector('.w-24.h-24');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+            iconContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body></html>

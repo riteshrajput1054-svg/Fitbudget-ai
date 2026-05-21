@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX - FitBudget AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hairline-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.3);
+        }
+        .gradient-border-mask {
+            position: relative;
+        }
+        .gradient-border-mask::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(133, 86, 240, 0.5);
+            margin-top: -8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#93000a",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-primary-fixed": "#1b1b1b",
+                      "background": "#131313",
+                      "on-tertiary": "#3c0091",
+                      "primary-container": "#000000",
+                      "surface": "#131313",
+                      "primary": "#c6c6c6",
+                      "surface-container-high": "#2a2a2a",
+                      "on-background": "#e5e2e1",
+                      "surface-variant": "#353535",
+                      "outline": "#988e90",
+                      "on-tertiary-fixed": "#23005c",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#e9ddff",
+                      "on-secondary-container": "#b4b5b5",
+                      "on-surface-variant": "#cfc4c5",
+                      "surface-container-highest": "#353535",
+                      "surface-tint": "#c6c6c6",
+                      "secondary-container": "#454747",
+                      "tertiary": "#d0bcff",
+                      "on-primary-container": "#757575",
+                      "on-primary-fixed-variant": "#474747",
+                      "outline-variant": "#4c4546",
+                      "inverse-primary": "#5e5e5e",
+                      "on-tertiary-container": "#8556f0",
+                      "surface-dim": "#131313",
+                      "on-secondary": "#2f3131",
+                      "on-surface": "#e5e2e1",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "inverse-surface": "#e5e2e1",
+                      "on-error": "#690005",
+                      "secondary": "#c6c6c7",
+                      "surface-container-low": "#1c1b1b",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "on-primary": "#303030",
+                      "primary-fixed": "#e2e2e2",
+                      "surface-bright": "#393939",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "surface-container": "#20201f",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-secondary-fixed-variant": "#454747",
+                      "tertiary-container": "#000000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1.5rem",
+                      "container-margin": "2rem",
+                      "stack-md": "2rem",
+                      "stack-sm": "1rem",
+                      "stack-lg": "4rem"
+              },
+              "fontFamily": {
+                      "headline-md": ["Sora"],
+                      "display-lg-mobile": ["Sora"],
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Sora"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background selection:bg-on-tertiary-container/30">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-on-surface">VOX</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-white/10 overflow-hidden">
+<img alt="User Profile" data-alt="A close-up studio portrait of a stylish young man with a focused expression, wearing a high-end black silk shirt against a dark, dramatic background. The lighting is sharp and cinematic, highlighting the textures of his clothing and skin, adhering to a luxurious, high-fashion editorial aesthetic. The color palette is strictly monochrome with deep shadows and luminous highlights, creating a sense of digital couture and exclusivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmMPjcRowvEj1x0mzP87gLoitmvdNW4Dpq8ZOT_8DkqO_u34cE98WmweGYa3ZgMGQdSld0gGkoOF1L5OwRqWKbndzdj8-4omg6WUXauj9OQU6Vb066Ep5zRzoxuxv8bTbopdZ2uCqlxT4PXvfD9r_aoxADrufv6ZxkxB1tfW_3W7dVjuOPf7eTkJZVTPGAhA9nlUH2EQnnzVDAMCi1akQ98_48i_hWXBkWdlrPGGDfqcTwsFYfjXQDZt0gx9tpXlm0MIljhLwX0ta_"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-4xl mx-auto">
+<!-- Header Text -->
+<section class="mb-stack-lg">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Digital Couture Analysis</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Upload your frame. Set your limits. Let the AI curate your next era.</p>
+</section>
+<!-- Step 1: Photo Upload -->
+<section class="mb-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-sm text-label-sm uppercase text-outline">01 / Profile Capture</h2>
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest">Required</span>
+</div>
+<div class="glass-card gradient-border-mask rounded-xl p-8 flex flex-col items-center justify-center min-h-[320px] text-center cursor-pointer hover:scale-[1.01] transition-transform duration-300">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center mb-6 ai-glow">
+<span class="material-symbols-outlined text-3xl text-on-surface">add_a_photo</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Full Body Photo</h3>
+<p class="font-body-md text-body-md text-outline max-w-xs mx-auto">Stand against a neutral background for precise silhouette mapping.</p>
+<div class="mt-8 flex gap-2">
+<span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-semibold text-outline uppercase tracking-tighter">JPEG / PNG</span>
+<span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-semibold text-outline uppercase tracking-tighter">MAX 10MB</span>
+</div>
+</div>
+</section>
+<!-- Step 2: Budget Selection -->
+<section class="mb-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-sm text-label-sm uppercase text-outline">02 / Investment Ceiling</h2>
+</div>
+<div class="glass-card gradient-border-mask rounded-xl p-8">
+<div class="flex justify-between items-end mb-8">
+<div>
+<span class="block font-label-sm text-label-sm text-outline uppercase mb-1">Current Limit</span>
+<div class="text-4xl font-headline-md text-on-surface">₹<span id="budget-value">3,000</span></div>
+</div>
+<div class="text-right">
+<span class="block font-label-sm text-label-sm text-on-tertiary-container uppercase mb-1">Optimized Curations</span>
+<div class="font-body-md text-body-md text-on-surface-variant">12+ Matches</div>
+</div>
+</div>
+<input class="w-full appearance-none bg-transparent" id="budget-slider" max="50000" min="500" step="500" type="range" value="3000"/>
+<div class="flex justify-between mt-4 font-label-sm text-label-sm text-outline">
+<span>₹500</span>
+<span>₹50,000+</span>
+</div>
+</div>
+</section>
+<!-- Step 3: Category Selection -->
+<section class="mb-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-sm text-label-sm uppercase text-outline">03 / Aesthetic Genre</h2>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="category-chip px-6 py-3 rounded-full hairline-border bg-white text-black font-semibold transition-all duration-300">Casual</button>
+<button class="category-chip px-6 py-3 rounded-full hairline-border bg-white/5 text-on-surface-variant hover:bg-white/10 transition-all duration-300">Streetwear</button>
+<button class="category-chip px-6 py-3 rounded-full hairline-border bg-white/5 text-on-surface-variant hover:bg-white/10 transition-all duration-300">Party</button>
+<button class="category-chip px-6 py-3 rounded-full hairline-border bg-white/5 text-on-surface-variant hover:bg-white/10 transition-all duration-300">Formal</button>
+<button class="category-chip px-6 py-3 rounded-full hairline-border bg-white/5 text-on-surface-variant hover:bg-white/10 transition-all duration-300">Gym</button>
+</div>
+</section>
+<!-- Step 4: Platform Selection -->
+<section class="mb-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-sm text-label-sm uppercase text-outline">04 / Sourcing Ecosystem</h2>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="platform-card glass-card gradient-border-mask rounded-xl p-6 flex flex-col items-center gap-3 cursor-pointer group hover:bg-white/10 transition-colors border-2 border-white/20">
+<div class="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface">shopping_cart</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Amazon</span>
+<div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-on-tertiary-container border border-white/20"></div>
+</div>
+<div class="platform-card glass-card gradient-border-mask rounded-xl p-6 flex flex-col items-center gap-3 cursor-pointer group hover:bg-white/10 transition-colors">
+<div class="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface">diamond</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Myntra</span>
+</div>
+<div class="platform-card glass-card gradient-border-mask rounded-xl p-6 flex flex-col items-center gap-3 cursor-pointer group hover:bg-white/10 transition-colors">
+<div class="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface">shop</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Ajio</span>
+</div>
+</div>
+</section>
+<!-- Step 5: Final Action -->
+<section class="mt-12">
+<button class="w-full bg-white text-black py-6 rounded-xl font-headline-md text-headline-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 ai-glow flex items-center justify-center gap-4">
+                Analyze &amp; Style
+                <span class="material-symbols-outlined">auto_awesome</span>
+</button>
+<p class="text-center mt-6 font-label-sm text-label-sm text-outline uppercase tracking-widest">Powered by Vox Vision AI Core v4.2</p>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe shadow-[0px_-4px_20px_rgba(133,86,240,0.15)]">
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-105 transition-transform duration-200">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)] transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined scale-105" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">Stylist</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-105 transition-transform duration-200">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined group-hover:scale-105 transition-transform duration-200">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</div>
+</nav>
+<script>
+        // Budget Slider Interaction
+        const slider = document.getElementById('budget-slider');
+        const display = document.getElementById('budget-value');
+        
+        slider.oninput = function() {
+            display.innerHTML = parseInt(this.value).toLocaleString('en-IN');
+        }
+
+        // Category Selection Toggle
+        const chips = document.querySelectorAll('.category-chip');
+        chips.forEach(chip => {
+            chip.onclick = function() {
+                chips.forEach(c => {
+                    c.classList.remove('bg-white', 'text-black');
+                    c.classList.add('bg-white/5', 'text-on-surface-variant');
+                });
+                this.classList.remove('bg-white/5', 'text-on-surface-variant');
+                this.classList.add('bg-white', 'text-black');
+            }
+        });
+
+        // Platform Selection Multi-select
+        const platforms = document.querySelectorAll('.platform-card');
+        platforms.forEach(platform => {
+            platform.onclick = function() {
+                this.classList.toggle('border-2');
+                this.classList.toggle('border-white/20');
+                
+                let check = this.querySelector('.absolute');
+                if (check) {
+                    check.remove();
+                } else {
+                    const checkMark = document.createElement('div');
+                    checkMark.className = 'absolute top-3 right-3 w-4 h-4 rounded-full bg-on-tertiary-container border border-white/20 flex items-center justify-center';
+                    this.appendChild(checkMark);
+                }
+            }
+        });
+    </script>
+</body></html>

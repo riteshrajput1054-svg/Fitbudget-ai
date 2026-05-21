@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Outfits | VOX</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.15);
+        }
+        .hairline-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(black, black), linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "surface-dim": "#131313",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "tertiary": "#d0bcff",
+                      "secondary": "#c6c6c7",
+                      "on-secondary-container": "#b4b5b5",
+                      "on-surface": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "surface-container-high": "#2a2a2a",
+                      "tertiary-container": "#000000",
+                      "surface-tint": "#c6c6c6",
+                      "primary-container": "#000000",
+                      "tertiary-fixed": "#e9ddff",
+                      "surface-bright": "#393939",
+                      "on-primary-container": "#757575",
+                      "outline": "#988e90",
+                      "on-tertiary-container": "#8556f0",
+                      "on-primary-fixed-variant": "#474747",
+                      "on-tertiary": "#3c0091",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-container-highest": "#353535",
+                      "surface-container-low": "#1c1b1b",
+                      "on-error": "#690005",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed": "#e2e2e2",
+                      "primary": "#c6c6c6",
+                      "error-container": "#93000a",
+                      "outline-variant": "#4c4546",
+                      "on-background": "#e5e2e1",
+                      "background": "#131313",
+                      "inverse-on-surface": "#313030",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "error": "#ffb4ab",
+                      "inverse-primary": "#5e5e5e",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "on-primary-fixed": "#1b1b1b",
+                      "surface-container": "#20201f",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-surface-variant": "#cfc4c5",
+                      "surface": "#131313",
+                      "surface-variant": "#353535",
+                      "secondary-container": "#454747",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-primary": "#303030",
+                      "on-secondary-fixed-variant": "#454747",
+                      "on-secondary": "#2f3131"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "2rem",
+                      "gutter": "1.5rem",
+                      "stack-lg": "4rem",
+                      "stack-sm": "1rem",
+                      "container-margin": "2rem"
+              },
+              "fontFamily": {
+                      "display-lg": ["Sora"],
+                      "headline-md": ["Sora"],
+                      "label-sm": ["Inter"],
+                      "display-lg-mobile": ["Sora"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP2ZNfkhnqE5drobLHHpUzUdyLOBZjpqDwxkcZKP8Gy9Hn7lQW9wHggLGTdj75f3Q9eiWoHNzb38gWbAmqJegWVAcSr4rmITOz66_TFROyswq8sSqouTqhRWH4gpFJkOBsqHIqNXlHRISL6CUseYfj1rP_1Zg6Ci_jdZ8Clr-Elhhr-c6bRNg62HT8uN0696kn14Jy3_xv9EzMA9qO8oXBw6HlJvKQr8RyZt1WlnH8fJmGHwg4rGvFfp56dswVjDhM2bLli3hR1K71"/>
+</div>
+<h1 class="font-display-lg text-display-lg tracking-tighter text-on-surface">VOX</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin">
+<!-- Search & Filter Section -->
+<section class="mb-stack-md">
+<div class="relative mb-6">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none border-b border-white/10 py-4 pl-12 pr-4 text-on-surface focus:ring-0 focus:border-on-tertiary-container transition-all placeholder:text-outline/50 font-body-md" placeholder="Search saved looks..." type="text"/>
+</div>
+<!-- Chips Container -->
+<div class="flex gap-3 overflow-x-auto pb-2 scroll-smooth">
+<button class="px-6 py-2 rounded-full border border-white font-label-sm text-label-sm whitespace-nowrap bg-on-surface text-background">ALL</button>
+<button class="px-6 py-2 rounded-full border border-white/20 font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:border-white/40 transition-colors uppercase">Casual</button>
+<button class="px-6 py-2 rounded-full border border-white/20 font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:border-white/40 transition-colors uppercase">Streetwear</button>
+<button class="px-6 py-2 rounded-full border border-white/20 font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:border-white/40 transition-colors uppercase">Formal</button>
+<button class="px-6 py-2 rounded-full border border-white/20 font-label-sm text-label-sm whitespace-nowrap text-on-surface-variant hover:border-white/40 transition-colors uppercase">Avant Garde</button>
+</div>
+</section>
+<!-- Bento Grid Library -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Outfit Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] transition-transform duration-300 ai-glow">
+<div class="relative aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%]" data-alt="A high-fashion editorial portrait of a model in a minimalist urban setting, wearing a curated monochromatic cream outfit. The aesthetic is ultra-modern and expensive, with dramatic high-contrast lighting creating deep shadows. The model features a digital try-on appearance, perfectly integrated into the pitch-black luxury UI of the app. Soft violet atmospheric glows highlight the details of the fabric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUcxPbmK3o15iWjm8beHehpW7jDkRvJuhur1mxdnCHup5N__nzimp9PDTd_zEwqvokI9tiA9hOf0JG__Pvx_V6uW08Smneg6A8LZOnK_pntiy-_OP2sv9jRvnbhXCGVBQISX007XWksmf6KJ94j849i4r9wORTLbmH-NqlBl3fKWGuGbVUkUls0iN7OpPqfz4aVMEW9TSJO_6MplNCw4ddY8s-8vZpFRkrurrsZbSRDXH9XSxErXZLfsUIDpkmuwIH7eo4M-oWIM2_"/>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<div class="px-3 py-1 glass-card rounded-full font-label-sm text-label-sm text-on-surface backdrop-blur-md">9.8/10</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-1">Casual Luxe</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">Midnight Silk Ensemble</h3>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">₹4,200</p>
+</div>
+<button class="w-full bg-on-surface text-background py-4 rounded-lg font-label-sm text-label-sm uppercase tracking-widest hover:opacity-90 transition-opacity">Shop the Look</button>
+</div>
+</div>
+<!-- Outfit Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+<div class="relative aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%]" data-alt="A futuristic streetwear look featuring technical fabrics and layered textures in deep charcoal and silver. The scene is set in a dimly lit cyber-industrial environment with subtle violet neon accents. The clothing has a sharp, avant-garde silhouette, emphasizing the precision of AI curation. The image quality is crisp and professional, fitting an elite fashion magazine's dark mode palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApsKnBEV8wO39ZaWqFMs9yPIKnXDtGWi4NR2SAlQLwIbzGenzpHr8XHLw_c8nhstviq8-thpTIcYzhoWU6xXtHoPMyOB-X_n7Htn8qFp4NfraJmV3mZi2nR7FwYNelP9kZf37hQEehvH7_zg1t2WZTzkWloCQ7TobhcyPd63UbpGVck_e0ku2XcfymLuqODjL5qYvqoSClnCbBrEaO-PnfgFy3JZXsh2cQWBezvFTOKfw68BpcUQaT_PqFOPm3PsRf0b8SATrASypd"/>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<div class="px-3 py-1 glass-card rounded-full font-label-sm text-label-sm text-on-surface backdrop-blur-md">8.9/10</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-1">Streetwear</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">Techno-Layered Suit</h3>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">₹6,800</p>
+</div>
+<button class="w-full border border-white/20 text-on-surface py-4 rounded-lg font-label-sm text-label-sm uppercase tracking-widest hover:bg-white/5 transition-colors">View Details</button>
+</div>
+</div>
+<!-- Outfit Card 3 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+<div class="relative aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%]" data-alt="A sleek, formal evening gown captured in a minimalist architectural space. The dress is a deep obsidian black with metallic silver detailing that catches a single overhead spotlight. The lighting is moody and dramatic, consistent with an ultra-luxury digital couture brand. The composition is clean and centered, highlighting the sophisticated, AI-driven styling choice for high-net-worth social events." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVg7xEisKIucADKGrx14qLjyG7adLzFdPrOCpnMqJNch7Cmp9mou3p1WL6EKJv2NHMaQaaWHdRQwTPkLsVs1Lc9D_uCypQ_tDopmmtN_ZAUezerDROf2ijWqQfBDyLSF4LDPQA4AdHDTk9TA_X6NVMBRGvDoW0GsWawokOiC02LSJA3OXdHEWeqhmBZcA2BltWZMXKzkW5K0gN08l3G_JfbY5C0zEAyRgf_Sz12It5SX-DdtPBRpCiMvth-EQ7A2zfBlnG-ThZvFt0"/>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<div class="px-3 py-1 glass-card rounded-full font-label-sm text-label-sm text-on-surface backdrop-blur-md">9.5/10</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-1">Formal</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">Noir Gala Gown</h3>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">₹12,500</p>
+</div>
+<button class="w-full border border-white/20 text-on-surface py-4 rounded-lg font-label-sm text-label-sm uppercase tracking-widest hover:bg-white/5 transition-colors">View Details</button>
+</div>
+</div>
+<!-- Outfit Card 4 -->
+<div class="glass-card rounded-xl overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+<div class="relative aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[20%]" data-alt="A modern professional outfit featuring a structured blazer and tailored trousers in slate gray. The lighting is diffused and soft, suggestive of a high-end corporate or creative studio environment. The model exudes confidence and sophistication, styled by an AI that understands executive presence. The image is desaturated to maintain the minimalist and tech-forward vibe of the pitch-black UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSiAPgNyL-uYyR540Qi9iQylbyKPHEBdM1-AufWG_gOKUmhjfJjpu15dsFtm0YCHr4h91tLIwLKTJGoiTkA6ZNPoJkVtQXaE4mwgmtN0c7uDpF-O8ZTIx03IOYzUVA1lTB1cu8wClgKSVI_uFnWxlB2wXWemtqzYbUKLRQvwtSznaytilBxHUzLOuGUKkHISZEBlNqpoBB1aJTBzmQNzUGg1RrFq7yll0T2wQ1cephUxtk5gQoB1NYVE20-aNxd8igv1K-tp-z5K-I"/>
+<div class="absolute top-4 right-4 z-10">
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<div class="px-3 py-1 glass-card rounded-full font-label-sm text-label-sm text-on-surface backdrop-blur-md">9.2/10</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-1">Minimalist</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">Slate Executive Edit</h3>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">₹8,400</p>
+</div>
+<button class="w-full border border-white/20 text-on-surface py-4 rounded-lg font-label-sm text-label-sm uppercase tracking-widest hover:bg-white/5 transition-colors">View Details</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe shadow-[0px_-4px_20px_rgba(133,86,240,0.15)]">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">Stylist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)] transition-transform duration-200 scale-105" href="#">
+<span class="material-symbols-outlined" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for chip filtering
+        const chips = document.querySelectorAll('.flex.gap-3 button');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-on-surface', 'text-background');
+                    c.classList.add('text-on-surface-variant', 'border-white/20');
+                });
+                chip.classList.add('bg-on-surface', 'text-background');
+                chip.classList.remove('text-on-surface-variant', 'border-white/20');
+            });
+        });
+
+        // Hover effect for cards to simulate "Depth"
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(133, 86, 240, 0.4)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            });
+        });
+    </script>
+</body></html>

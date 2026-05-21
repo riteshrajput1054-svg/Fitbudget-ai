@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>FitBudget AI - Haute Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ffb4ab",
+                    "primary": "#c6c6c6",
+                    "on-secondary-fixed-variant": "#454747",
+                    "outline": "#988e90",
+                    "on-secondary-container": "#b4b5b5",
+                    "outline-variant": "#4c4546",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#5e5e5e",
+                    "surface-container-low": "#1c1b1b",
+                    "surface": "#131313",
+                    "on-primary": "#303030",
+                    "inverse-on-surface": "#313030",
+                    "secondary": "#c6c6c7",
+                    "primary-container": "#000000",
+                    "on-primary-container": "#757575",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container-highest": "#353535",
+                    "secondary-container": "#454747",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "secondary-fixed": "#e2e2e2",
+                    "surface-variant": "#353535",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-bright": "#393939",
+                    "on-tertiary-fixed": "#23005c",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-surface-variant": "#cfc4c5",
+                    "tertiary-fixed": "#e9ddff",
+                    "tertiary": "#d0bcff",
+                    "surface-tint": "#c6c6c6",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "surface-dim": "#131313",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-secondary": "#2f3131",
+                    "on-error": "#690005",
+                    "on-background": "#e5e2e1",
+                    "tertiary-container": "#000000",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "background": "#131313",
+                    "on-tertiary-container": "#8556f0",
+                    "on-tertiary": "#3c0091",
+                    "primary-fixed": "#e2e2e2",
+                    "on-surface": "#e5e2e1",
+                    "surface-container": "#20201f",
+                    "on-secondary-fixed": "#1a1c1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "1.5rem",
+                    "stack-sm": "1rem",
+                    "stack-lg": "4rem",
+                    "stack-md": "2.5rem",
+                    "gutter": "1.5rem"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #131313; color: #e5e2e1; min-height: 100dvh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .ai-glow { box-shadow: 0 0 25px rgba(133, 86, 240, 0.25); }
+        .nav-active { color: #8556f0; }
+        .hairline-border { border: 1px solid rgba(255, 255, 255, 0.08); }
+        
+        /* Transitions */
+        .screen-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #131313;
+            z-index: 10;
+            overflow-y: auto;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+        }
+        .screen-layer.hidden { transform: translateX(100%); opacity: 0; pointer-events: none; }
+        .screen-layer.active { transform: translateX(0); opacity: 1; pointer-events: auto; }
+        .screen-layer.exit { transform: translateX(-30%); opacity: 0; }
+
+        @keyframes scan {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(400px); opacity: 1; }
+        }
+        .scanner-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d0bcff, #8556f0, #d0bcff, transparent);
+            box-shadow: 0 0 15px #8556f0;
+            animation: scan 3s ease-in-out infinite;
+        }
+
+        .tap-active:active { transform: scale(0.96); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Splash Screen Anim */
+        @keyframes splash-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 0px #8556f0); }
+            50% { transform: scale(1.05); opacity: 0.9; filter: drop-shadow(0 0 20px #8556f0); }
+        }
+        .splash-logo { animation: splash-pulse 2s ease-in-out infinite; }
+
+        .particle { position: absolute; background: #fff; border-radius: 50%; pointer-events: none; }
+        @keyframes particle-drift {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-150px) translateX(30px); opacity: 0; }
+        }
+
+        .onboarding-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.2); transition: all 0.3s; }
+        .onboarding-dot.active { width: 24px; background: #8556f0; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- HEADER (Visible on main screens) -->
+<header class="fixed top-0 w-full z-[100] bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20 opacity-0 transition-opacity" id="app-header">
+<div class="flex items-center gap-4">
+<button class="tap-active hidden" id="header-back-btn">
+<span class="material-symbols-outlined text-on-surface text-2xl">arrow_back</span>
+</button>
+<h1 class="font-display-lg text-2xl tracking-tighter text-on-surface">FitBudget AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="tap-active relative">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-on-tertiary-container rounded-full"></span>
+</button>
+<div class="w-9 h-9 rounded-full bg-surface-container-highest overflow-hidden border border-white/10">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvd-CQhcgcUmnLyu-cXTjtWODKzz6z8ud6Jq_2GFqAHVpgObsJfwvfoCF_kwxxAsgH2UgxXPEijOE7J5LpxhKzZc9mfT6-Xzh4K-02fvZDrBupZq6GUWsJieZ9YfPgWn7e6BFGtIDcatbjXGYXO9LciyZ-7Q6veB1FE3naK-uk-UQi4yBVFFXbrsyZP2hOnpUZwhvz8aG7L7gkI6pkCF728PaJUssfEfgY75Sq1SpuryiD9AvOdPQzDK7VXiDJnqcFPmsvU6-1Kp-t"/>
+</div>
+</div>
+</header>
+<!-- SCREEN CONTAINER -->
+<div class="relative w-full h-screen overflow-hidden" id="main-flow">
+<!-- 1. SPLASH SCREEN -->
+<main class="screen-layer active flex flex-col items-center justify-center" id="screen-splash">
+<div class="relative splash-logo mb-6">
+<img alt="FitBudget Logo" class="w-24 h-24 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhhOe4SIy4MWJcKUeCo60Y-4io_WLr-kfsxA7dpNTP2zZ3cy1FmDkJ2fmxE26qRT6GGXP_xKA5chzrXj__cqYPKK3gW5BNSPGYPr-MNXpbG88VXVMvWJFXGAZTw244Ngmo4jBWiKBlPIf8YFvTNnyTevp74WbiM8dAOOyLtQ1o0rW8lZG2HxlxvqWG5yHEK1-ikip0BIWsb60c6ZRgEwMvfsmm2LZAH2ZeNG5yXsTqzfOQKWIiX62epWsDY"/>
+</div>
+<h2 class="font-display-lg text-3xl tracking-widest text-on-surface">FITBUDGET</h2>
+<p class="font-label-sm text-outline mt-2 tracking-[0.3em]">HAUTE INTELLIGENCE</p>
+</main>
+<!-- 2. ONBOARDING -->
+<main class="screen-layer hidden p-container-margin flex flex-col justify-between" id="screen-onboarding">
+<div class="mt-20 space-y-stack-md" id="onboarding-content">
+<div class="aspect-square glass-card rounded-3xl flex items-center justify-center overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80" id="ob-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMjgHU1DLjT5Wmp-gkhZCp_AsTAabeHuAd8auwV1sDw0slA9TjL7vOMMn2tMwrCQbykyUTjU1x4wm3IDHWa4cGYJd4s6BzPGmgbhLvKrmROyUb1q8jqhnfcheG6FfiISlz0fKGVclftB5L5UlW5CvnHno6dLF2sWxrBWYSb8uHi9AIKN0lJ2EVKjfYhrI_dea53Lv7qJyxTy0MXgw84YBTcvXItIoM-M9pvOPx7YWva3qu3L7UGjz2y5od8ZrDfahsqUj4Su65siq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="space-y-4">
+<h2 class="font-display-lg-mobile text-on-surface" id="ob-title">AI Generation</h2>
+<p class="text-on-surface-variant font-body-md" id="ob-desc">Create bespoke outfit designs based on your personal body profile and style preferences.</p>
+</div>
+</div>
+<div class="pb-10 space-y-8">
+<div class="flex justify-center gap-2" id="ob-dots">
+<div class="onboarding-dot active"></div>
+<div class="onboarding-dot"></div>
+<div class="onboarding-dot"></div>
+<div class="onboarding-dot"></div>
+</div>
+<button class="w-full bg-on-tertiary-container text-white py-5 rounded-full font-label-sm uppercase tracking-widest ai-glow tap-active" onclick="nextOnboarding()">
+                Next Step
+            </button>
+</div>
+</main>
+<!-- 3. DASHBOARD -->
+<main class="screen-layer hidden pt-24 px-container-margin space-y-stack-lg" id="screen-dashboard">
+<section class="glass-card rounded-2xl p-6 relative overflow-hidden ai-glow">
+<div class="relative z-10 space-y-3">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-[10px] text-on-tertiary-container uppercase tracking-widest">Stylist Active</span>
+</div>
+<h2 class="font-headline-md text-on-surface leading-tight">Namaste, find your festive vibe.</h2>
+<p class="text-on-surface-variant text-sm">Curating the finest festive couture for the modern Indian wardrobe.</p>
+</div>
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-on-tertiary-container/10 blur-[60px] rounded-full"></div>
+</section>
+<section class="grid grid-cols-2 gap-4">
+<div class="glass-card rounded-xl p-4 flex flex-col justify-between h-36 relative overflow-hidden group tap-active cursor-pointer">
+<div class="z-10">
+<span class="font-label-sm text-[9px] text-outline uppercase tracking-widest">Partner</span>
+<h3 class="font-headline-md text-lg text-on-surface">Myntra Luxe</h3>
+</div>
+<span class="material-symbols-outlined self-end text-on-tertiary-container">arrow_forward</span>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col justify-between h-36 relative overflow-hidden group tap-active cursor-pointer">
+<div class="z-10">
+<span class="font-label-sm text-[9px] text-outline uppercase tracking-widest">Partner</span>
+<h3 class="font-headline-md text-lg text-on-surface">Ajio Gold</h3>
+</div>
+<span class="material-symbols-outlined self-end text-on-tertiary-container">arrow_forward</span>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-on-surface">Collections</h3>
+<button class="font-label-sm text-outline border-b border-outline">VIEW ALL</button>
+</div>
+<div class="aspect-[3/4] rounded-2xl overflow-hidden relative tap-active cursor-pointer" onclick="navigateTo('matrix')">
+<img alt="Festive Couture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMjgHU1DLjT5Wmp-gkhZCp_AsTAabeHuAd8auwV1sDw0slA9TjL7vOMMn2tMwrCQbykyUTjU1x4wm3IDHWa4cGYJd4s6BzPGmgbhLvKrmROyUb1q8jqhnfcheG6FfiISlz0fKGVclftB5L5UlW5CvnHno6dLF2sWxrBWYSb8uHi9AIKN0lJ2EVKjfYhrI_dea53Lv7qJyxTy0MXgw84YBTcvXItIoM-M9pvOPx7YWva3qu3L7UGjz2y5od8ZrDfahsqUj4Su65siq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<p class="font-label-sm text-white/60 mb-1">HANDCRAFTED HERITAGE</p>
+<h4 class="font-display-lg text-2xl text-white">Festive Couture</h4>
+</div>
+</div>
+</section>
+<div class="h-24"></div>
+</main>
+<!-- 4. STYLE MATRIX -->
+<main class="screen-layer hidden pt-24 px-container-margin space-y-stack-md" id="screen-matrix">
+<div class="space-y-1">
+<p class="font-label-sm text-on-tertiary-container uppercase tracking-widest">Curating Your Identity</p>
+<h2 class="font-display-lg-mobile text-on-surface">Tailor Your Aesthetic</h2>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="relative h-48 rounded-2xl overflow-hidden glass-card tap-active cursor-pointer" onclick="navigateTo('budget')">
+<img class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwufdbLimXVxGwyNGBDDsgFAdxfVnX8xveZmLuxiNmkPnUXHZZhJuU_0o1bgOmVdudew62IXQBZLMfaOagGw-iv92He_mgLQlAMSrafJJC4yo1nPrVkeJE6-6wQ4fMa-4JpT7CNE41abwNQELw-pEXLICr0bYK3DHQdyJSNyPNrRamigsTpSU7QCfnqqTUgWfnyhUxo09CoH1VCwQ7fCuCWWN_o2XPEQyoKT-E3socw05sQgbPDAZTFQf2PYZ-WvgxpEaeSkSoI_l_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+<h3 class="font-headline-md text-white">Royal Heritage</h3>
+</div>
+</div>
+<div class="relative h-48 rounded-2xl overflow-hidden glass-card tap-active cursor-pointer" onclick="navigateTo('budget')">
+<img class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN4ORVnG0zuvmExxnH7JefcwrHHXL1yM7h3CJxtK10xvfUycBXqsNAPJqwRrBw8F8QLRwuFzj_gEIB6yum4PH00sfEB6SqGMKpiO7TM6TFjqFMa-HA_JzEo6OKM39N8J3WysPi1Ke_LrD_O6KQKxNJeq6Z0QxAEmCAMQ3jRDruL43Zne53x9qCkiYCKqlC7jxd_mV4PQTXfipKbrZ6XLnO0T4p5RY3V_ivJ-nMAqN4EN3OmAzMfXQeS5ezfAgljKPtBWg1WF3kTbXr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+<h3 class="font-headline-md text-white">Modern Ethnic</h3>
+</div>
+</div>
+<div class="relative h-48 rounded-2xl overflow-hidden glass-card tap-active cursor-pointer" onclick="navigateTo('budget')">
+<div class="w-full h-full bg-surface-container-highest flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined text-4xl">precision_manufacturing</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+<h3 class="font-headline-md text-white">Techwear Minimal</h3>
+</div>
+</div>
+</div>
+<div class="h-24"></div>
+</main>
+<!-- 5. CURATION ENGINE (BUDGET) -->
+<main class="screen-layer hidden pt-24 px-container-margin space-y-stack-lg" id="screen-budget">
+<h2 class="font-display-lg-mobile text-on-surface">Curation Engine</h2>
+<div class="glass-card rounded-2xl p-8 space-y-8">
+<div>
+<span class="font-label-sm text-outline uppercase tracking-widest block mb-2">Monthly Allocation</span>
+<h3 class="font-display-lg text-white" id="budget-value">₹50,000</h3>
+</div>
+<input class="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-on-tertiary-container" id="budget-slider" max="100000" min="1000" step="500" type="range" value="50000"/>
+<div class="space-y-4">
+<span class="font-label-sm text-outline uppercase tracking-widest block">Quick Presets</span>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<button class="hairline-border px-5 py-2.5 rounded-full font-label-sm text-xs text-outline hover:bg-white/5 active:bg-white/10 transition-all" onclick="setBudget(999)">₹999</button>
+<button class="hairline-border px-5 py-2.5 rounded-full font-label-sm text-xs text-outline hover:bg-white/5 active:bg-white/10 transition-all" onclick="setBudget(1999)">₹1,999</button>
+<button class="hairline-border px-5 py-2.5 rounded-full font-label-sm text-xs text-outline hover:bg-white/5 active:bg-white/10 transition-all" onclick="setBudget(4999)">₹4,999</button>
+<button class="hairline-border px-5 py-2.5 rounded-full font-label-sm text-xs text-outline hover:bg-white/5 active:bg-white/10 transition-all" onclick="setBudget(9999)">₹9,999</button>
+</div>
+</div>
+</div>
+<button class="w-full bg-white text-black py-5 rounded-full font-label-sm uppercase tracking-widest ai-glow tap-active" onclick="navigateTo('upload')">
+            Continue to Analysis
+        </button>
+</main>
+<!-- 6. UPLOAD -->
+<main class="screen-layer hidden pt-24 px-container-margin space-y-stack-lg" id="screen-upload">
+<div class="text-center space-y-2">
+<h1 class="font-display-lg-mobile text-on-surface">Haute Intelligence</h1>
+<p class="font-body-md text-on-surface-variant">Upload a full-body photo to initialize your profile and proportions.</p>
+</div>
+<div class="relative w-full aspect-[3/4] glass-card rounded-2xl border border-dashed border-white/20 flex flex-col items-center justify-center p-8 ai-glow cursor-pointer tap-active" id="upload-trigger">
+<div class="p-6 rounded-full bg-white/5 mb-4">
+<span class="material-symbols-outlined text-[48px] text-on-tertiary-container">add_a_photo</span>
+</div>
+<h2 class="font-headline-md">Select Portrait</h2>
+<p class="text-outline text-xs mt-2 uppercase tracking-widest">HEIC, PNG or JPG</p>
+<div class="absolute inset-0 scanner-line pointer-events-none opacity-10"></div>
+</div>
+<button class="w-full py-6 rounded-full font-label-sm uppercase tracking-widest border border-white/10 text-outline opacity-40 cursor-not-allowed transition-all" disabled="" id="init-btn" onclick="navigateTo('processing')">
+            Initialize Profile
+        </button>
+</main>
+<!-- 7. AI PROCESSING -->
+<main class="screen-layer hidden flex flex-col items-center justify-center px-container-margin" id="screen-processing">
+<div class="relative w-64 aspect-[1/2] rounded-[48px] glass-card overflow-hidden ai-glow mb-12" id="particle-container">
+<img class="h-full w-full object-cover grayscale opacity-20 contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbvLcDmCvh9K2dBtUiqd2PYR4MFI1w1mY3jfBl1M4fcQo4fdjkucmNXWP56oJTS8y_QkPVr2dbl4bmtrYTfURQereLxQWCBL0AiCA04TITteCUDpkThpd6s2tFsAd68R7JCdmIrPirh3zM7cSRhItdmSQRCMl9xxjZ3ai_zEdnLSl6qamv8lXxF2aM7uBHY1pFrZVElpvHl7KGW5NLwyW4YIc2yYY5d6fH6w849H2TiBrNRdfuLzGa7MWhZnaSkoGoftUWoYP1qz1q"/>
+<div class="scanner-line absolute top-0 left-0 w-full z-10"></div>
+<!-- Analysis Points Mock -->
+<div class="absolute top-[20%] left-[30%] h-2 w-2 rounded-full bg-on-tertiary-container shadow-[0_0_12px_#8556f0] z-20 animate-ping"></div>
+<div class="absolute top-[45%] right-[25%] h-2 w-2 rounded-full bg-on-tertiary-container shadow-[0_0_12px_#8556f0] z-20 animate-ping" style="animation-delay: 0.5s"></div>
+<div class="absolute bottom-[30%] left-[40%] h-2 w-2 rounded-full bg-on-tertiary-container shadow-[0_0_12px_#8556f0] z-20 animate-ping" style="animation-delay: 1s"></div>
+</div>
+<div class="text-center space-y-4">
+<h2 class="font-headline-md text-on-tertiary-container animate-pulse" id="proc-status">Analyzing silhouette...</h2>
+<p class="font-label-sm text-outline uppercase tracking-widest text-[10px]">Architecting Digital Couture</p>
+</div>
+</main>
+<!-- 8. RESULTS -->
+<main class="screen-layer hidden pt-24 px-container-margin pb-32" id="screen-result">
+<div class="space-y-stack-md">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-card ai-glow">
+<img alt="Sherwani" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhWeuXSNHQqldEY94smhur7ROpZqYydoqjDoUZmFD649_8EqsMc0vUn5WAfhBq20E1XfvQ8J0YY3CiZCTeKNNmrJXYKyHbpQ1j-ebyTfk9hCSqgSArmwM5VdYy1xMGPBl7vnCwYSIo9ewOcQTmTpaPK-EpQECqKMm40eT-lMNWi1b7AQSsN6vSKO22w-7gQBoc6a43d52vmtDWTu55R7MG1roQH6qd7ekBZTWPAMgwBvLU7DxlfdpnqNEiKZib1Vd6jT4txkLqY3Od"/>
+<div class="absolute top-6 left-6 px-4 py-2 glass-card rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">auto_awesome</span>
+<span class="font-label-sm text-[10px] text-on-tertiary-container uppercase">Virtual Try-On Ready</span>
+</div>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 flex flex-col justify-end">
+<p class="text-on-tertiary-container font-label-sm mb-2">CURATED FOR YOU</p>
+<h2 class="font-display-lg text-2xl text-white">Midnight 'Vastra' Sherwani</h2>
+<p class="text-white/60">By Sabyasachi Luxe</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-2xl space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-sm text-outline uppercase mb-1 text-[10px]">Market Price</p>
+<p class="text-3xl font-display-lg text-white">₹1,84,500</p>
+</div>
+<button class="w-12 h-12 rounded-full hairline-border flex items-center justify-center tap-active">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<button class="w-full bg-white text-black py-4 rounded-xl font-label-sm uppercase tracking-widest tap-active flex items-center justify-center gap-2">
+                        Buy from Myntra <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+<button class="w-full bg-white/5 text-white py-4 rounded-xl font-label-sm uppercase tracking-widest tap-active border border-white/10" onclick="navigateTo('dashboard')">
+                        Back to Dashboard
+                    </button>
+</div>
+</div>
+</div>
+<div class="h-24"></div>
+</main>
+</div>
+<!-- BOTTOM NAV -->
+<nav class="fixed bottom-0 w-full z-[100] bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-2 pb-safe opacity-0 transition-opacity" id="app-nav">
+<button class="flex flex-col items-center justify-center nav-active tap-active" id="nav-home" onclick="navigateTo('dashboard')">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-[10px] mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline tap-active" id="nav-stylist" onclick="navigateTo('matrix')">
+<span class="material-symbols-outlined text-[26px]">auto_awesome</span>
+<span class="font-label-sm text-[10px] mt-1">Stylist</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline tap-active" id="nav-saved">
+<span class="material-symbols-outlined text-[26px]">bookmark</span>
+<span class="font-label-sm text-[10px] mt-1">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline tap-active" id="nav-trends">
+<span class="material-symbols-outlined text-[26px]">trending_up</span>
+<span class="font-label-sm text-[10px] mt-1">Trends</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline tap-active" id="nav-profile">
+<span class="material-symbols-outlined text-[26px]">person</span>
+<span class="font-label-sm text-[10px] mt-1">Profile</span>
+</button>
+</nav>
+<script>
+    const screens = ['splash', 'onboarding', 'dashboard', 'matrix', 'budget', 'upload', 'processing', 'result'];
+    let currentScreen = 'splash';
+    let onboardingIndex = 0;
+    
+    const onboardingData = [
+        {
+            title: "AI Generation",
+            desc: "Create bespoke outfit designs based on your personal body profile and style preferences.",
+            img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDNMjgHU1DLjT5Wmp-gkhZCp_AsTAabeHuAd8auwV1sDw0slA9TjL7vOMMn2tMwrCQbykyUTjU1x4wm3IDHWa4cGYJd4s6BzPGmgbhLvKrmROyUb1q8jqhnfcheG6FfiISlz0fKGVclftB5L5UlW5CvnHno6dLF2sWxrBWYSb8uHi9AIKN0lJ2EVKjfYhrI_dea53Lv7qJyxTy0MXgw84YBTcvXItIoM-M9pvOPx7YWva3qu3L7UGjz2y5od8ZrDfahsqUj4Su65siq"
+        },
+        {
+            title: "Budget Styling",
+            desc: "Smart filters that respect your pocket. Find luxury looks within your defined budget bracket.",
+            img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCwufdbLimXVxGwyNGBDDsgFAdxfVnX8xveZmLuxiNmkPnUXHZZhJuU_0o1bgOmVdudew62IXQBZLMfaOagGw-iv92He_mgLQlAMSrafJJC4yo1nPrVkeJE6-6wQ4fMa-4JpT7CNE41abwNQELw-pEXLICr0bYK3DHQdyJSNyPNrRamigsTpSU7QCfnqqTUgWfnyhUxo09CoH1VCwQ7fCuCWWN_o2XPEQyoKT-E3socw05sQgbPDAZTFQf2PYZ-WvgxpEaeSkSoI_l_"
+        },
+        {
+            title: "Virtual Try-On",
+            desc: "See the drape and fit on your digital twin. Precision sizing meets artisanal elegance.",
+            img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBhWeuXSNHQqldEY94smhur7ROpZqYydoqjDoUZmFD649_8EqsMc0vUn5WAfhBq20E1XfvQ8J0YY3CiZCTeKNNmrJXYKyHbpQ1j-ebyTfk9hCSqgSArmwM5VdYy1xMGPBl7vnCwYSIo9ewOcQTmTpaPK-EpQECqKMm40eT-lMNWi1b7AQSsN6vSKO22w-7gQBoc6a43d52vmtDWTu55R7MG1roQH6qd7ekBZTWPAMgwBvLU7DxlfdpnqNEiKZib1Vd6jT4txkLqY3Od"
+        },
+        {
+            title: "Smart Shopping",
+            desc: "Instant access to curated pieces from Myntra Luxe and Ajio Gold with exclusive member pricing.",
+            img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBN4ORVnG0zuvmExxnH7JefcwrHHXL1yM7h3CJxtK10xvfUycBXqsNAPJqwRrBw8F8QLRwuFzj_gEIB6yum4PH00sfEB6SqGMKpiO7TM6TFjqFMa-HA_JzEo6OKM39N8J3WysPi1Ke_LrD_O6KQKxNJeq6Z0QxAEmCAMQ3jRDruL43Zne53x9qCkiYCKqlC7jxd_mV4PQTXfipKbrZ6XLnO0T4p5RY3V_ivJ-nMAqN4EN3OmAzMfXQeS5ezfAgljKPtBWg1WF3kTbXr"
+        }
+    ];
+
+    function navigateTo(screenId) {
+        if (screenId === currentScreen) return;
+
+        const currentEl = document.getElementById(`screen-${currentScreen}`);
+        const nextEl = document.getElementById(`screen-${screenId}`);
+
+        // Handle Exit of current
+        if (currentEl) {
+            currentEl.classList.remove('active');
+            currentEl.classList.add('exit');
+            setTimeout(() => {
+                currentEl.classList.add('hidden');
+                currentEl.classList.remove('exit');
+            }, 500);
+        }
+
+        // Handle Entry of next
+        nextEl.classList.remove('hidden');
+        setTimeout(() => {
+            nextEl.classList.add('active');
+        }, 50);
+
+        currentScreen = screenId;
+        updateChromeState(screenId);
+        
+        if (screenId === 'processing') {
+            startProcessing();
+        }
+    }
+
+    function updateChromeState(screenId) {
+        const header = document.getElementById('app-header');
+        const nav = document.getElementById('app-nav');
+        const backBtn = document.getElementById('header-back-btn');
+
+        // Nav/Header visibility
+        const showChrome = !['splash', 'onboarding', 'processing'].includes(screenId);
+        header.style.opacity = showChrome ? '1' : '0';
+        nav.style.opacity = showChrome ? '1' : '0';
+        header.style.pointerEvents = showChrome ? 'auto' : 'none';
+        nav.style.pointerEvents = showChrome ? 'auto' : 'none';
+
+        // Back button visibility
+        const showBack = ['matrix', 'budget', 'upload', 'result'].includes(screenId);
+        backBtn.classList.toggle('hidden', !showBack);
+        backBtn.onclick = () => {
+            if (screenId === 'matrix') navigateTo('dashboard');
+            else if (screenId === 'budget') navigateTo('matrix');
+            else if (screenId === 'upload') navigateTo('budget');
+            else if (screenId === 'result') navigateTo('dashboard');
+        };
+
+        // Active Nav State
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.classList.remove('nav-active');
+            btn.classList.add('text-outline');
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        });
+
+        const activeMap = {
+            'dashboard': 'nav-home',
+            'matrix': 'nav-stylist',
+            'budget': 'nav-stylist',
+            'upload': 'nav-stylist',
+            'result': 'nav-stylist'
+        };
+
+        const activeId = activeMap[screenId];
+        if (activeId) {
+            const activeBtn = document.getElementById(activeId);
+            activeBtn.classList.add('nav-active');
+            activeBtn.classList.remove('text-outline');
+            const icon = activeBtn.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        }
+    }
+
+    function nextOnboarding() {
+        onboardingIndex++;
+        if (onboardingIndex < onboardingData.length) {
+            const data = onboardingData[onboardingIndex];
+            
+            // Anim out then in
+            const content = document.getElementById('onboarding-content');
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                document.getElementById('ob-image').src = data.img;
+                document.getElementById('ob-title').textContent = data.title;
+                document.getElementById('ob-desc').textContent = data.desc;
+                
+                // Update dots
+                const dots = document.querySelectorAll('#ob-dots div');
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === onboardingIndex);
+                });
+
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 300);
+        } else {
+            navigateTo('dashboard');
+        }
+    }
+
+    function setBudget(val) {
+        const slider = document.getElementById('budget-slider');
+        slider.value = val;
+        updateBudgetText(val);
+    }
+
+    function updateBudgetText(val) {
+        document.getElementById('budget-value').textContent = `₹${parseInt(val).toLocaleString('en-IN')}`;
+    }
+
+    function startProcessing() {
+        const statusEl = document.getElementById('proc-status');
+        const phases = [
+            'Analyzing silhouette...',
+            'Mapping proportions...',
+            'Architecting style DNA...',
+            'Curating wardrobe...'
+        ];
+        let i = 0;
+        const timer = setInterval(() => {
+            i++;
+            if (i < phases.length) {
+                statusEl.innerText = phases[i];
+            } else {
+                clearInterval(timer);
+                navigateTo('result');
+            }
+        }, 1000);
+    }
+
+    // Slider listener
+    document.getElementById('budget-slider').addEventListener('input', (e) => {
+        updateBudgetText(e.target.value);
+    });
+
+    // Mock Upload Logic
+    document.getElementById('upload-trigger').addEventListener('click', function() {
+        this.style.backgroundColor = 'rgba(255,255,255,0.08)';
+        this.querySelector('.material-symbols-outlined').textContent = 'check_circle';
+        const btn = document.getElementById('init-btn');
+        btn.disabled = false;
+        btn.classList.remove('opacity-40', 'cursor-not-allowed', 'text-outline');
+        btn.classList.add('bg-white', 'text-black', 'ai-glow');
+    });
+
+    // Particle System for Processing Screen
+    function createParticles() {
+        const container = document.getElementById('particle-container');
+        if (!container) return;
+        setInterval(() => {
+            if (currentScreen !== 'processing') return;
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 3 + 1;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `particle-drift ${Math.random() * 2 + 1}s ease-out forwards`;
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 2000);
+        }, 80);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+        // Initial Splash delay
+        setTimeout(() => {
+            navigateTo('onboarding');
+        }, 2500);
+        createParticles();
+    });
+</script>
+</body></html>

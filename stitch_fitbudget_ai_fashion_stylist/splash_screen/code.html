@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FitBudget AI | Splash</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Sora & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed": "#1b1b1b",
+                        "background": "#131313",
+                        "on-tertiary": "#3c0091",
+                        "primary-container": "#000000",
+                        "surface": "#131313",
+                        "primary": "#c6c6c6",
+                        "surface-container-high": "#2a2a2a",
+                        "on-background": "#e5e2e1",
+                        "surface-variant": "#353535",
+                        "outline": "#988e90",
+                        "on-tertiary-fixed": "#23005c",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-tertiary-container": "#8556f0",
+                        "surface-dim": "#131313",
+                        "on-secondary": "#2f3131",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "secondary": "#c6c6c7",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "on-primary": "#303030",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-bright": "#393939",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "surface-container": "#20201f",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-container": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "container-margin": "2rem",
+                        "stack-md": "2rem",
+                        "stack-sm": "1rem",
+                        "stack-lg": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "display-lg-mobile": ["Sora"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .ai-glow-bg {
+            background: radial-gradient(circle, rgba(133, 86, 240, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            filter: blur(40px);
+        }
+
+        .hairline-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(#000, #000), linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        .pulse-soft {
+            animation: pulse-soft 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen relative text-on-surface">
+<!-- Atmospheric Background Elements -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<div class="ai-glow-bg absolute w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pulse-soft"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex flex-col items-center justify-between w-full h-full min-h-screen px-container-margin py-stack-lg z-10">
+<!-- Top Section: Spacer for layout balance -->
+<div class="flex-1"></div>
+<!-- Center Section: Branding -->
+<div class="flex flex-col items-center justify-center text-center space-y-stack-md">
+<!-- Logo with Glow Container -->
+<div class="relative group">
+<div class="absolute inset-0 bg-on-tertiary-container/20 blur-2xl rounded-full scale-150 transition-transform duration-700 group-hover:scale-175 opacity-50"></div>
+<img alt="FitBudget AI Logo" class="w-[120px] h-[120px] md:w-[160px] md:h-[160px] relative z-10 transition-transform duration-500 hover:scale-105" src="data:image/png;base64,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"/>
+</div>
+<!-- Title & Slogan -->
+<div class="space-y-4 fade-in">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-on-surface">
+                    FitBudget <span class="text-on-tertiary-container">AI</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px] md:max-w-md mx-auto fade-in delay-1">
+                    Haute Couture Meets High Intelligence
+                </p>
+</div>
+</div>
+<!-- Bottom Section: Actions -->
+<div class="flex-1 flex flex-col items-center justify-end w-full space-y-stack-md fade-in delay-2">
+<!-- CTAs -->
+<div class="w-full max-w-sm space-y-4">
+<button class="w-full py-5 bg-on-surface text-background font-label-sm text-label-sm rounded-full tracking-[0.2em] transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.1)]" onclick="this.classList.add('scale-95')">
+                    START YOUR STYLE JOURNEY
+                </button>
+<div class="flex justify-center items-center space-x-6 text-outline font-label-sm text-label-sm">
+<button class="hover:text-on-surface transition-colors">LOGIN</button>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<button class="hover:text-on-surface transition-colors">EXPLORE</button>
+</div>
+</div>
+<!-- Footer Small Print -->
+<div class="pt-8">
+<p class="text-[10px] uppercase tracking-[0.3em] text-outline opacity-40">
+                    Digitally Crafted for the Visionary
+                </p>
+</div>
+</div>
+</main>
+<!-- Interactive Micro-interaction: Mouse Follow Glow -->
+<div class="fixed w-[300px] h-[300px] bg-on-tertiary-container/5 blur-[100px] rounded-full pointer-events-none z-0 transform -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-500" id="cursor-glow"></div>
+<script>
+        // Subtle cursor following effect to enhance the "digital couture" feel
+        const glow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.opacity = '1';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // Suppression of TopAppBar and BottomNavBar is handled implicitly as this is a transactional/onboarding "Splash" screen
+    </script>
+</body></html>

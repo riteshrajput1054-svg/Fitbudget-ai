@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX | AI Stylist Result</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#23005c",
+                    "surface-tint": "#c6c6c6",
+                    "tertiary-fixed": "#e9ddff",
+                    "secondary-container": "#454747",
+                    "secondary": "#c6c6c7",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#e2e2e2",
+                    "outline": "#988e90",
+                    "background": "#131313",
+                    "surface-container": "#20201f",
+                    "primary-container": "#000000",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-secondary-container": "#b4b5b5",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary-fixed-variant": "#474747",
+                    "tertiary": "#d0bcff",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "primary": "#c6c6c6",
+                    "on-tertiary": "#3c0091",
+                    "surface": "#131313",
+                    "on-surface-variant": "#cfc4c5",
+                    "on-surface": "#e5e2e1",
+                    "on-tertiary-container": "#8556f0",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "on-secondary": "#2f3131",
+                    "surface-dim": "#131313",
+                    "surface-bright": "#393939",
+                    "on-primary-container": "#757575",
+                    "inverse-primary": "#5e5e5e",
+                    "tertiary-container": "#000000",
+                    "surface-container-highest": "#353535",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "outline-variant": "#4c4546",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-primary": "#303030",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-secondary-fixed-variant": "#454747",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-variant": "#353535",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "4rem",
+                    "gutter": "1.5rem",
+                    "stack-md": "2rem",
+                    "stack-sm": "1rem",
+                    "container-margin": "2rem"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(28, 27, 27, 0.4);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hairline-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 30px rgba(133, 86, 240, 0.2);
+        }
+        .ai-border-gradient {
+            border: 1px solid transparent;
+            background: linear-gradient(#131313, #131313) padding-box,
+                        linear-gradient(to right, #8556f0, #d0bcff) border-box;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.98); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden pb-24">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 h-20 flex justify-between items-center px-container-margin">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface cursor-pointer">arrow_back_ios_new</span>
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-on-surface">VOX</span>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary scale-102 transition-transform duration-300 cursor-pointer" data-icon="shopping_bag">shopping_bag</span>
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden">
+<img alt="user profile" class="w-full h-full object-cover" data-alt="A professional close-up studio portrait of a stylish man with a clean haircut, wearing a minimalist black turtleneck. The lighting is dramatic and high-contrast, characteristic of a luxury fashion editorial. The background is a deep, solid black that blends into the shadows, highlighting the subject's features with a cool, sharp clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbQNItcLiMOT5q9P8rpEIFDtoAkQhJNDQ4otqmwbMLJe0dqy1NZZgfCV6BxVy5wnFCjtjU9f11IaNcUFQ8u7YKVwwCzzXOlpyBz0YfbfDJ9djFe1_yqsBG4gmK6czsP4AJG1OU8GjFn2wN2iCQeHDX7IrYdGhnXVIAVunzYsfu3LMgcLb2EUoZxCf4dqcu7HtbFZE6ZPJ-fCAuGumQ2QysLttIf51GesBnB9QM_HLtW-UGojJCFNHALkCu5khYVkL1-O3nwzqAyiIC"/>
+</div>
+</div>
+</header>
+<main class="mt-28 px-4 md:px-container-margin max-w-7xl mx-auto space-y-stack-md">
+<!-- Virtual Try-On Hero Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left: High-Fidelity Preview -->
+<div class="lg:col-span-7 relative group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden ai-glow">
+<img class="w-full h-full object-cover grayscale-[20%] brightness-90 transition-transform duration-700 group-hover:scale-105" data-alt="A high-fidelity virtual try-on fashion preview featuring a sleek, tall model wearing a curated techwear outfit. The clothing consists of a charcoal gray oversized blazer paired with wide-leg pleated trousers and minimalist chunky sneakers. The setting is a futuristic, dimly lit digital studio with subtle violet light rays cutting through the darkness, creating a high-end, visionary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9F-fGN6WEMP43SHS9GS8CNWq_J93Gd-4y7EI9QqjKaHL5X8wYbNw7G8FuLbnnZFByfkSsOgcxuUdxr4CN7yu0NDvk_FZYcM_s8qeuSqprcmAjBjbwImRMBZCWVq26KscylwPFgzvIbRp6pfek9D4J0bA-FMcqD40ukHkIJqaCl16SdgxD31kyFIHeVs9B1ToSvGPxDo9-cR7FiJvpP0NCbEes97zUSs_-hK5XdA4PCZQXxDXum2R1jEffeboFLgBc1wz02E44nOg8"/>
+<!-- Overlay Micro-interactions -->
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent flex flex-col justify-end p-8">
+<div class="flex items-center gap-3 mb-4">
+<div class="px-3 py-1 bg-on-tertiary-container/20 border border-on-tertiary-container/30 backdrop-blur-md rounded-full">
+<span class="text-on-tertiary-container font-label-sm text-label-sm uppercase">AI Visualization Active</span>
+</div>
+</div>
+</div>
+<!-- AI Stylist Suggestion Overlay -->
+<div class="absolute top-6 right-6 flex flex-col gap-3">
+<div class="glass-card p-4 rounded-xl flex items-center gap-4 animate-pulse-soft">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase">Perfect Match</p>
+<p class="font-headline-md text-headline-md text-on-surface">98% Fit</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Insights & Stats -->
+<div class="lg:col-span-5 space-y-gutter">
+<!-- Fashion Score Bento Item -->
+<div class="glass-card p-8 rounded-xl space-y-6">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-md text-headline-md text-on-surface">Fashion Score</h2>
+<span class="font-display-lg text-display-lg-mobile text-on-tertiary-container">S+</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-container w-[94%] shadow-[0_0_10px_rgba(133,86,240,0.5)]"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-outline uppercase">Versatility</p>
+<p class="font-body-lg text-body-lg text-on-surface">High</p>
+</div>
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-outline uppercase">Trendiness</p>
+<p class="font-body-lg text-body-lg text-on-surface">Avant-garde</p>
+</div>
+</div>
+</div>
+<!-- Stylist Insights Bubble -->
+<div class="ai-border-gradient p-8 rounded-xl space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">auto_awesome</span>
+<h3 class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Stylist Insights</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed italic">
+                        "The silhouette provides a powerful architectural statement. The interplay between the oversized tailoring and muted charcoal tones aligns with this season's 'Silent Luxury' movement. We recommend accessorizing with brushed silver for a cohesive look."
+                    </p>
+</div>
+<!-- Action Button -->
+<button class="w-full h-16 bg-white text-on-primary font-label-sm text-label-sm uppercase tracking-[0.2em] rounded-xl hover:scale-[1.02] transition-transform duration-300">
+                    Order Full Ensemble
+                </button>
+</div>
+</section>
+<!-- Recommended Items Section -->
+<section class="space-y-stack-sm pt-stack-md">
+<div class="flex justify-between items-center border-b border-white/10 pb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Curated Components</h2>
+<span class="text-outline font-label-sm text-label-sm uppercase">3 Items Recommended</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Item 1: Top -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A studio product photograph of a premium charcoal gray oversized structured blazer. The fabric has a visible high-quality weave. It is shot against a minimalist dark gray background with sharp, directional lighting that creates strong highlights and deep shadows, emphasizing the garment's precise tailoring and high-end texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAsFADKbAAA3LT54OeJXS1qp6aHUuHZ5dMhABdFDULk57B-Pqy48qAxq2RX8Co30517A67XvRl7x-R3K7TSQg9pmlT8w0NdM6QD197JT49mG_avokdsFKZOTlMhbuuKb69JkefyI5jgMTnE0JEG9hBdPNrO_LimLs5W5v76685pcRYu9kaGit1L1184ACvZRTTXVBVieqJv9rerWuZ8-h9A16UExGlGFHuB0dehYlzAMuyxYfeegADEXK7IoSaC1PIhD-Qn4kulpj8"/>
+<div class="absolute top-4 left-4 h-6 px-2 glass-card rounded-full flex items-center">
+<span class="font-label-sm text-[10px] text-white uppercase">TOP</span>
+</div>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Structure Blazer</h3>
+<p class="text-outline font-body-md text-body-md">Myntra Luxe</p>
+</div>
+<p class="font-headline-md text-headline-md text-on-tertiary-container">₹18,999</p>
+</div>
+<a class="block w-full text-center py-4 hairline-border rounded-lg font-label-sm text-label-sm uppercase hover:bg-white hover:text-black transition-all" href="#">Shop on Myntra</a>
+</div>
+</div>
+<!-- Item 2: Bottoms -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close-up of luxury wide-leg black pleated trousers made from a heavy, high-quality wool blend. The pleats are sharp and precise. The imagery follows a high-contrast editorial style with cool blue lighting accents against a pitch-black environment, highlighting the fluid drape of the fabric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvg-42gJ3cfYrscdPJqsYdR5M1EUbil8uTFTFY7MhUtWnMu7BeEK8Nbn18ZRMcaBvYIDVOeRR33ukCWlmSdfPs4kPxtUtt-xsAHivuy6ZNfsdbAQ2Z7RLdkVFHkRmzCfJ7M0ahkdTOOJstQiTG7f3fabujUMxoq2xhNPpkUAEU4quRaEedApzNzvvIi2IXXuPIXfdoOJcYsoJtRABi5MhUU6v-eSNaOHlexAcvw--FF8P0aav4kOJTNvWRdKOc8t2-qe2j1Sgx3pNS"/>
+<div class="absolute top-4 left-4 h-6 px-2 glass-card rounded-full flex items-center">
+<span class="font-label-sm text-[10px] text-white uppercase">BOTTOMS</span>
+</div>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Pleated Trouser</h3>
+<p class="text-outline font-body-md text-body-md">Ajio Gold</p>
+</div>
+<p class="font-headline-md text-headline-md text-on-tertiary-container">₹12,490</p>
+</div>
+<a class="block w-full text-center py-4 hairline-border rounded-lg font-label-sm text-label-sm uppercase hover:bg-white hover:text-black transition-all" href="#">Shop on Ajio</a>
+</div>
+</div>
+<!-- Item 3: Shoes -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A pair of minimalist black chunky sneakers presented in a dramatic, dark studio setting. The sneakers feature a combination of matte and glossy finishes. The lighting is a thin streak of violet laser light reflecting off the chrome details, embodying a cutting-edge, tech-forward luxury fashion aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI3KTgUJAZ7YyZi2X4wblAFunl9oC4ZXnJzEz2KhQEkco3q6JuVqNTpZoBNXFjHJEgz1y_vnh4U2ctM1ZpmZwJ4jjgHhnMU65NsnzE1t1tvayDtodkk2f9_loRKR178A0mk8ok0QM8J18jd75Ujkbq6_kgcbPnFejxwD_C_3dZSjRcn2-QoGdkfTUIvsnizuz4RKqqzZrYz2Fgn6ypbRwd5HaQGGcUJuZBMZRUvo8pVDu8tgc5xmBo-5dEjh0T9brOUx8fWLqisUtw"/>
+<div class="absolute top-4 left-4 h-6 px-2 glass-card rounded-full flex items-center">
+<span class="font-label-sm text-[10px] text-white uppercase">FOOTWEAR</span>
+</div>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Krypton Low</h3>
+<p class="text-outline font-body-md text-body-md">Amazon Fashion</p>
+</div>
+<p class="font-headline-md text-headline-md text-on-tertiary-container">₹24,999</p>
+</div>
+<a class="block w-full text-center py-4 hairline-border rounded-lg font-label-sm text-label-sm uppercase hover:bg-white hover:text-black transition-all" href="#">Shop on Amazon India</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile & Semantic Anchor) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 h-20 px-4 pb-safe flex justify-around items-center rounded-t-xl shadow-[0px_-4px_20px_rgba(133,86,240,0.15)]">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-105" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Stylist (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)] px-4 rounded-xl py-1 transition-transform duration-200 scale-105" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Stylist</span>
+</a>
+<!-- Saved -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-105" data-icon="bookmark">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-105" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and atmospheric effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.glass-card');
+            
+            // Add subtle parallax-like shift on hover for cards
+            items.forEach(item => {
+                item.addEventListener('mousemove', (e) => {
+                    const { left, top, width, height } = item.getBoundingClientRect();
+                    const x = (e.clientX - left) / width;
+                    const y = (e.clientY - top) / height;
+                    
+                    const moveX = (x - 0.5) * 10;
+                    const moveY = (y - 0.5) * 10;
+                    
+                    item.style.transform = `perspective(1000px) rotateX(${-moveY}deg) rotateY(${moveX}deg)`;
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                });
+            });
+
+            // Smooth scroll for curated items
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+                observer.observe(card);
+            });
+        });
+    </script>
+</body></html>

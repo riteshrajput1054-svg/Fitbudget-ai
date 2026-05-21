@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX | AI Styling Result</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-fixed": "#1b1b1b",
+                    "background": "#131313",
+                    "on-tertiary": "#3c0091",
+                    "primary-container": "#000000",
+                    "surface": "#131313",
+                    "primary": "#c6c6c6",
+                    "surface-container-high": "#2a2a2a",
+                    "on-background": "#e5e2e1",
+                    "surface-variant": "#353535",
+                    "outline": "#988e90",
+                    "on-tertiary-fixed": "#23005c",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-surface-variant": "#cfc4c5",
+                    "surface-container-highest": "#353535",
+                    "surface-tint": "#c6c6c6",
+                    "secondary-container": "#454747",
+                    "tertiary": "#d0bcff",
+                    "on-primary-container": "#757575",
+                    "on-primary-fixed-variant": "#474747",
+                    "outline-variant": "#4c4546",
+                    "inverse-primary": "#5e5e5e",
+                    "on-tertiary-container": "#8556f0",
+                    "surface-dim": "#131313",
+                    "on-secondary": "#2f3131",
+                    "on-surface": "#e5e2e1",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "secondary": "#c6c6c7",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-primary": "#303030",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-bright": "#393939",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface-container": "#20201f",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-secondary-fixed-variant": "#454747",
+                    "tertiary-container": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1.5rem",
+                    "container-margin": "2rem",
+                    "stack-md": "2rem",
+                    "stack-sm": "1rem",
+                    "stack-lg": "4rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(28, 27, 27, 0.6);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 25px rgba(133, 86, 240, 0.2);
+        }
+        .hairline-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-border-top {
+            border-top: 1px solid;
+            border-image: linear-gradient(to right, rgba(255,255,255,0.2), rgba(255,255,255,0)) 1;
+        }
+        .pulse-ai {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px rgba(133, 86, 240, 0.6)); }
+            50% { opacity: 0.8; filter: drop-shadow(0 0 15px rgba(133, 86, 240, 0.8)); }
+        }
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            scroll-behavior: smooth;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden hairline-border">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a stylish young individual with a confident expression. The lighting is dramatic and moody, reflecting a high-end fashion editorial aesthetic with deep shadows and sharp highlights. The background is a dark, minimalist studio setting that emphasizes the subject's features and modern hairstyle. The overall tone is sophisticated and luxury-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbgm2h5_tLhfxPlFjQsVmP3vfd1kcR3uoWOeO89jYlsnD4_ZSgj5eRqjvAVq1YcO9N32gRMJP48EtQUueaBxG4r3_jd1RCdHaTKi-2J7yA5-xEE6XLqeoG35O9aeaVCUijU695OvyOIPItzc29EWekJwR52ql-eL9m8KnQNtCX6-N5yMi0jLFD9p5lkjBCTWAclevgJsUsHU8CcmijnhfU5rCqHw9vFEAKNK52KvRxLXCSsk80NxLQMc552s3EZBaM5akR1SUikkHr"/>
+</div>
+<span class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-on-surface">VOX</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:opacity-80 transition-opacity flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">share</span>
+</button>
+<button class="hover:opacity-80 transition-opacity flex items-center justify-center p-2 relative">
+<span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-on-tertiary-container rounded-full"></span>
+</button>
+</div>
+</nav>
+<main class="pt-20 pb-32">
+<!-- Hero Section: Virtual Try-On -->
+<section class="relative w-full h-[618px] md:h-[707px] px-container-margin mt-stack-sm">
+<div class="w-full h-full rounded-xl overflow-hidden relative hairline-border group">
+<img alt="AI Virtual Try-On" class="w-full h-full object-cover grayscale-[0.2] contrast-125" data-alt="A high-fashion editorial photograph of a model in a stunning virtual try-on outfit. The outfit consists of an oversized white tee and baggy cargo pants, rendered with hyper-realistic textures that seem to glow slightly with a digital violet aura. The setting is an abstract, dark, futuristic environment with subtle lens flares and a deep black background. The lighting is cinematic, highlighting the fabric folds and the seamless integration of digital fashion onto the human form." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF_Gutsi9m4QVq3l2M4JQE792KDxeZonhEbmuUreaUNvAPOVooKBC4QH2Vmy0rTJbivoWxUDwTPKXUi6KyqpMynxFq5wfWWlC4FG5WCRi-n8OlHMmOOkyrUPGOAm-4O144Tjf48hguacp7GIoEsNEi5u-oVtQDt3U6YBexf60HboFRq-tpRsJ8t90wSs-42cnueQr98e_6wEEVg5t6-1_Wj7HrK7ZACAXmmMEGn5eOUDPo0CaBgYncoi3q038rQ4BPl6yocM1AKac5"/>
+<!-- AI Overlay Graphics -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-12 h-12 border-t-2 border-l-2 border-tertiary/50 opacity-40"></div>
+<div class="absolute bottom-1/4 right-1/4 w-12 h-12 border-b-2 border-r-2 border-tertiary/50 opacity-40"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+</div>
+<!-- Floating AI Status Chip -->
+<div class="absolute top-6 left-6 glass-panel px-4 py-2 rounded-full flex items-center gap-2 ai-glow">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px] pulse-ai" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">AI Stylist Active</span>
+</div>
+<!-- Fashion Score Overlay -->
+<div class="absolute bottom-10 left-10 right-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-[0.2em] mb-2">Analysis Complete</p>
+<h1 class="font-display-lg text-display-lg md:text-[64px] text-on-surface leading-none">Fashion Score: <span class="text-on-tertiary-container">9.2</span><span class="text-[24px] text-outline">/10</span></h1>
+</div>
+<div class="flex gap-4">
+<button class="bg-white text-black px-8 py-4 rounded-full font-label-sm text-label-sm uppercase tracking-widest transition-transform hover:scale-105 active:scale-95 shadow-xl">
+                            Buy All
+                        </button>
+<button class="glass-panel text-on-surface px-8 py-4 rounded-full font-label-sm text-label-sm uppercase tracking-widest transition-transform hover:scale-105 active:scale-95 hairline-border">
+                            Save Outfit
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Outfit Breakdown Section -->
+<section class="px-container-margin mt-stack-lg">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Outfit Breakdown</h2>
+<div class="flex items-center gap-2 glass-panel px-3 py-1.5 rounded-full border border-on-tertiary-container/30">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-tighter">Budget Optimized</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Item 1 -->
+<div class="glass-panel p-6 rounded-xl flex items-center justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center hairline-border overflow-hidden">
+<img alt="Oversized Tee" class="w-full h-full object-cover" data-alt="A studio shot of a high-quality oversized white heavy-cotton t-shirt. The fabric texture is crisp and thick, showing professional stitching details. The lighting is soft and even, typical of a luxury e-commerce platform. The shirt is presented on a minimalist gray background, emphasizing its clean lines and modern silhouette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCp7PIcI0OVvkNf6dkn5wt7h9tA3D3oVHyymvFClMPYASWzVzuc73OVwo4tqMqgU3NRLYAqoCPgFwaDCvWFz4vKv0ZOFBst9-AqpmTlwxeGA9Pszl2g3T1VpzGp_97haQAkO7WmHRUD_yo_NNbWerSQUH1t-rhBRaV8X9W1Q9YbTV_pyzMCN743Ywh9gagMALR-1mr1zcN7rO-QIK_4RRtScV-SMptzBJw3o2x00YtktmJ4ZLHyuc_t7j6DvqdVByvnungra0d2_o8"/>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Oversized White Tee</h3>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Myntra</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-surface">₹899</p>
+<button class="text-on-tertiary-container font-label-sm text-label-sm uppercase opacity-0 group-hover:opacity-100 transition-opacity">View Item</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass-panel p-6 rounded-xl flex items-center justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center hairline-border overflow-hidden">
+<img alt="Cargo Pants" class="w-full h-full object-cover" data-alt="Detailed view of baggy charcoal-colored cargo pants with multiple utility pockets and strap details. The fabric is a durable, high-density cotton twill with a matte finish. The image is a close-up, highlighting the texture of the pockets and the industrial aesthetic of the garment. Photographed in a clean, high-contrast studio style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW_y5AbokB1U1UvvgDTQjZRrnBnJCSZlimoVnA1CqMEXs64JE_sUyPlDHMhu0xp1caD-e0fzO6C-q8eBj3L0hbjnzHKaFIBTOW34oeK22vW3DgUeBczAh-3-OhqNKuxJUZF5k52cEgnIplfK13icIf3xL758fgLoTZjEvn8UeE4_jO_yXHsYhqBEk_C4jIduxcNWCZ1NaQLEBPkk8oSO5HUUUCDduS7g_PdwYCsexPv3NYtO9_oy6bCnIs7R5BwSNp2FNrYMe3kdsI"/>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Baggy Cargo Pants</h3>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Ajio</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-surface">₹1,499</p>
+<button class="text-on-tertiary-container font-label-sm text-label-sm uppercase opacity-0 group-hover:opacity-100 transition-opacity">View Item</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="glass-panel p-6 rounded-xl flex items-center justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center hairline-border overflow-hidden">
+<img alt="Sneakers" class="w-full h-full object-cover" data-alt="Minimalist white canvas sneakers with a classic low-top silhouette. The lighting emphasizes the clean, white rubber soles and the fine weave of the canvas upper. The shot is taken from a low angle on a dark, reflective surface, creating a luxury sneaker boutique feel. The overall image is bright and crisp against the dark theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeJuP7yIKlyeB8_IkBuv1vOQMRwRTJx_6BBBMu4ZGuro20PovdfhQmV5THGgQzLConlVoqO4omPFzMpyxfPnckQ0OJf6lW_tJTDj9t7ZDvIgD_BNZ6pM19_Rf4aCfwNRAq60uuQq2aJFjvxIl3QTQWfnSHGBufcpir69fNxJePs6-pL1Ilwa7HcNwU1RZYFHvoHVmEWm6aWZe6t1TV_XGBZ-WraxCsNGD7ZAfSBpRO7dHmxfKPlTbGGnCabZilpQkaLNBDbM4HDyyg"/>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Canvas Sneakers</h3>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Amazon</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-surface">₹599</p>
+<button class="text-on-tertiary-container font-label-sm text-label-sm uppercase opacity-0 group-hover:opacity-100 transition-opacity">View Item</button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="glass-panel p-6 rounded-xl flex items-center justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center hairline-border overflow-hidden">
+<img alt="Chain" class="w-full h-full object-cover" data-alt="Macro photography of a sleek, minimalist silver chain necklace with a modern link design. The metal glints under sharp, directional lighting, creating brilliant highlights and deep shadows. The piece is laid across a black velvet surface, emphasizing its luxury and refined craftsmanship. The aesthetic is extremely clean and high-end fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTCGCxgH3w8ni0ze0M7QkhvMMgybLoWS13J0Zc2T2zQboNh4Qby72Mg3dMtWdqcn5NBOaMVQ6KhvCOySQKzDK_Cjnh3pGTZl7E2-8enfDAm1OtZcxmuOIiMZekhuHg9mMDrZCHNO1DUctREx79vzWjLQVYt_WAh9269DjQEpolrnZK_JtWqfzV1sJYIdyxNlsEyylrkkiGKq5y8ASgHGAQPGlDcxNP0YvutsMIrYcX3zrJEC2ZJ9pNqszJwglVlDTEGOD4Xgms3Ir-"/>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-medium">Minimalist Chain</h3>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Myntra</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-surface">₹299</p>
+<button class="text-on-tertiary-container font-label-sm text-label-sm uppercase opacity-0 group-hover:opacity-100 transition-opacity">View Item</button>
+</div>
+</div>
+</div>
+<!-- Total Price & Budget Info -->
+<div class="mt-8 p-8 rounded-xl bg-surface-container-low/40 hairline-border flex flex-col md:flex-row items-center justify-between gap-6">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-[0.2em]">Total Investment</span>
+<div class="flex items-baseline gap-2 mt-1">
+<p class="font-display-lg text-display-lg text-on-surface leading-none">₹3,296</p>
+<p class="text-error font-medium text-body-md">+₹296 over budget</p>
+</div>
+</div>
+<div class="flex items-center gap-8 border-l border-white/10 pl-8 hidden md:flex">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline uppercase">Sustainability</p>
+<p class="font-headline-md text-headline-md text-on-surface">A+</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline uppercase">Versatility</p>
+<p class="font-headline-md text-headline-md text-on-surface">88%</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline uppercase">Trend</p>
+<p class="font-headline-md text-headline-md text-on-surface">Vibe</p>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Insights Bento Grid -->
+<section class="px-container-margin mt-stack-lg mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md">AI Stylist Insights</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel p-8 rounded-2xl md:col-span-2 hairline-border relative overflow-hidden group">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-on-tertiary-container mb-4" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Why this works?</h3>
+<p class="text-on-surface-variant font-body-lg leading-relaxed">The oversized white tee provides a clean canvas that balances the industrial complexity of the baggy cargo pants. The minimalist silver chain adds a vertical line of luxury, elevating the street-focused look to a curated fashion statement. The canvas sneakers keep the outfit grounded and approachable while respecting the budget constraints.</p>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<div class="glass-panel p-8 rounded-2xl hairline-border flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-on-tertiary-container mb-4">trending_up</span>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold mb-2">Trend Alignment</h3>
+<p class="text-on-surface-variant">This "Utility-Core" aesthetic is currently trending in Mumbai and Bangalore hubs.</p>
+</div>
+<div class="mt-6">
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-on-tertiary-container h-full w-[85%]"></div>
+</div>
+<p class="text-label-sm font-label-sm text-outline mt-2 uppercase">85% Match to your style profile</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe shadow-[0px_-4px_20px_rgba(133,86,240,0.15)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)]" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">Stylist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Simple scroll reveal effect for cards
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.style.opacity = '0';
+            panel.style.transform = 'translateY(20px)';
+            panel.style.transition = 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+            observer.observe(panel);
+        });
+    </script>
+</body></html>

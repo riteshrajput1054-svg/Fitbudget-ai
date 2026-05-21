@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Sora:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#23005c",
+                    "surface-tint": "#c6c6c6",
+                    "tertiary-fixed": "#e9ddff",
+                    "secondary-container": "#454747",
+                    "secondary": "#c6c6c7",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#e2e2e2",
+                    "outline": "#988e90",
+                    "background": "#131313",
+                    "surface-container": "#20201f",
+                    "primary-container": "#000000",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-secondary-container": "#b4b5b5",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary-fixed-variant": "#474747",
+                    "tertiary": "#d0bcff",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "primary": "#c6c6c6",
+                    "on-tertiary": "#3c0091",
+                    "surface": "#131313",
+                    "on-surface-variant": "#cfc4c5",
+                    "on-surface": "#e5e2e1",
+                    "on-tertiary-container": "#8556f0",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "on-secondary": "#2f3131",
+                    "surface-dim": "#131313",
+                    "surface-bright": "#393939",
+                    "on-primary-container": "#757575",
+                    "inverse-primary": "#5e5e5e",
+                    "tertiary-container": "#000000",
+                    "surface-container-highest": "#353535",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "outline-variant": "#4c4546",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-primary": "#303030",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-secondary-fixed-variant": "#454747",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-variant": "#353535",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "4rem",
+                    "gutter": "1.5rem",
+                    "stack-md": "2rem",
+                    "stack-sm": "1rem",
+                    "container-margin": "2rem"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hairline-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(#131313, #131313), linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .ai-glow-btn {
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.4);
+            transition: all 0.3s ease;
+        }
+        .ai-glow-btn:not(:disabled):hover {
+            box-shadow: 0 0 35px rgba(133, 86, 240, 0.6);
+            transform: scale(1.02);
+        }
+        .ai-glow-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(1);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #353535;
+            border-radius: 2px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 0 15px rgba(133, 86, 240, 0.6);
+            transition: all 0.2s ease;
+        }
+        input[type=range]:active::-webkit-slider-thumb {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.8);
+        }
+        .tag-active {
+            border-color: #8556f0 !important;
+            background: rgba(133, 86, 240, 0.15) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 15px rgba(133, 86, 240, 0.3);
+        }
+        #upload-overlay {
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #upload-overlay.active {
+            transform: translateY(0);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .budget-input-group {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        #budget-manual-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 0;
+            width: 100%;
+            color: white;
+        }
+        #budget-manual-input:focus {
+            ring: none;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-tertiary selection:text-on-tertiary relative overflow-x-hidden">
+<header class="fixed top-0 w-full z-[60] bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg tracking-tighter text-on-surface">VOX</h1>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:opacity-80 transition-opacity">shopping_bag</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYaFx5cnLeJhRCC3ieQSIUWVF3HUbbQGeTNRDE7Z5qfD6yTik_RaBLUXgl0BfeKwTs3D7ehPzFRGj40WiKmp_xzJ-onhaP8stLbsPxgflhhJeS99DKTUm15BFKGcCpIg7CcNHc1oMP33ycnl69sLiFrQUjP19fml03wcLQcxrqLJnwhnc9V3jmw4gEHbrGMLtlufktmYJgo0ovm57Kk9hCqBl20ea7CIGVgrMNsdpEVJzR_-kcXGhdefZR1KLF6iMAmDwIB5GUBd25"/>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-40 px-container-margin max-w-4xl mx-auto transition-all duration-500" id="main-content">
+<section class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md mb-2 text-on-surface">Curation Engine</h2>
+<p class="text-on-surface-variant font-body-md max-w-lg">Define your digital silhouette. Adjust your investment and select the aesthetics that resonate with your vision.</p>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Budget Section -->
+<div class="md:col-span-12 glass-card rounded-xl p-8 mb-stack-sm">
+<div class="flex justify-between items-start mb-8">
+<div class="w-full">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-2 block">Monthly Allocation</span>
+<div class="budget-input-group">
+<span class="font-display-lg-mobile md:font-display-lg text-white mr-1 select-none">₹</span>
+<input class="font-display-lg-mobile md:font-display-lg font-semibold text-white bg-transparent border-none p-0 focus:ring-0 leading-none" id="budget-manual-input" inputmode="numeric" type="text" value="50,000"/>
+</div>
+</div>
+<div class="hidden md:block">
+<span class="material-symbols-outlined text-on-tertiary-container text-4xl" style="font-variation-settings: 'FILL' 1;">currency_rupee</span>
+</div>
+</div>
+<div class="px-2">
+<input class="w-full cursor-pointer" id="budget-slider" max="100000" min="1000" step="100" type="range" value="50000"/>
+<div class="flex justify-between mt-4 text-outline font-label-sm text-label-sm">
+<span>₹1,000</span>
+<span>₹1,00,000+</span>
+</div>
+</div>
+<div class="mt-8">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-4 block">Quick Presets</span>
+<div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar" id="preset-container">
+<button class="preset-btn hairline-border px-6 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap hover:bg-white/5 transition-all active:scale-95" data-value="999">₹999</button>
+<button class="preset-btn hairline-border px-6 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap hover:bg-white/5 transition-all active:scale-95" data-value="1999">₹1,999</button>
+<button class="preset-btn hairline-border px-6 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap hover:bg-white/5 transition-all active:scale-95" data-value="4999">₹4,999</button>
+<button class="preset-btn hairline-border px-6 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap hover:bg-white/5 transition-all active:scale-95" data-value="9999">₹9,999</button>
+<button class="preset-btn hairline-border px-6 py-2 rounded-full font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap hover:bg-white/5 transition-all active:scale-95" data-value="49999">₹49,999</button>
+</div>
+</div>
+</div>
+<!-- Style Matrix Section -->
+<div class="md:col-span-8 glass-card rounded-xl p-8">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-6 block">Style Matrix</span>
+<div class="flex flex-wrap gap-3" id="style-matrix">
+<button class="style-chip hairline-border px-6 py-3 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:opacity-80 transition-all" onclick="toggleStyle(this)">MINIMALISM</button>
+<button class="style-chip hairline-border px-6 py-3 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:opacity-80 transition-all" onclick="toggleStyle(this)">TECHWEAR</button>
+<button class="style-chip hairline-border px-6 py-3 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:opacity-80 transition-all" onclick="toggleStyle(this)">STREETWEAR</button>
+<button class="style-chip hairline-border px-6 py-3 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:opacity-80 transition-all" onclick="toggleStyle(this)">AVANT-GARDE</button>
+<button class="style-chip hairline-border px-6 py-3 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:opacity-80 transition-all" onclick="toggleStyle(this)">QUIET LUXURY</button>
+<button class="style-chip hairline-border px-6 py-3 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:opacity-80 transition-all" onclick="toggleStyle(this)">CYBERPUNK</button>
+</div>
+</div>
+<!-- Optimizer Section -->
+<div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Optimizer</span>
+<div class="relative inline-flex items-center cursor-pointer" onclick="toggleSwitch()">
+<div class="w-12 h-6 bg-surface-container-highest rounded-full transition-colors duration-300" id="switch-bg"></div>
+<div class="absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform duration-300" id="switch-dot"></div>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">AI will autonomously rebalance spending for maximum brand synergy and wardrobe longevity.</p>
+</div>
+<div class="mt-6 flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span class="font-label-sm text-label-sm uppercase">Active Engine</span>
+</div>
+</div>
+</div>
+<div class="mt-12 flex flex-col items-center">
+<button class="ai-glow-btn bg-white text-on-primary font-label-sm text-label-sm py-5 px-12 rounded-full uppercase tracking-[0.2em] w-full md:w-auto" disabled="" id="continue-btn" onclick="openUploadOverlay()">
+                Continue to Analysis
+            </button>
+<p class="mt-6 text-outline font-label-sm text-label-sm uppercase tracking-tighter">Step 2 of 4 — Preference Mapping</p>
+</div>
+</main>
+<!-- Photo Upload Overlay (Minimized for brevity, preserved logic) -->
+<div class="fixed inset-0 z-[70] bg-background flex flex-col pt-20" id="upload-overlay">
+<div class="px-container-margin py-8 border-b border-white/10 flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Identity Capture</h2>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container hover:bg-surface-container-high transition-colors" onclick="closeUploadOverlay()">
+<span class="material-symbols-outlined text-white">close</span>
+</button>
+</div>
+<div class="flex-1 px-container-margin py-12 flex flex-col items-center justify-center text-center max-w-2xl mx-auto">
+<div id="upload-stage-1">
+<div class="mb-10">
+<div class="w-24 h-24 bg-tertiary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-tertiary text-4xl">add_a_photo</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-3">Sync Visual Persona</h3>
+<p class="text-on-surface-variant">Upload a reference image to train the AI on your silhouette.</p>
+</div>
+<input accept="image/*" class="hidden" id="file-input" onchange="simulateProcessing()" type="file"/>
+<div class="space-y-4 w-full">
+<button class="w-full py-5 px-8 hairline-border rounded-xl flex items-center justify-between hover:bg-white/5 transition-all active:scale-[0.98]" onclick="document.getElementById('file-input').click()">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary">upload_file</span>
+<span class="font-body-md text-white">Choose from Library</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="hidden w-full" id="upload-stage-2">
+<div class="relative w-48 h-48 mx-auto mb-8">
+<div class="absolute inset-0 border-4 border-tertiary/20 rounded-full"></div>
+<div class="absolute inset-0 border-4 border-t-tertiary rounded-full animate-spin"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Processing Artifact</h3>
+</div>
+</div>
+</div>
+<!-- Mobile Nav -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe md:hidden">
+<div class="flex flex-col items-center justify-center text-outline">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Stylist</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<script>
+        // State Management
+        const state = {
+            budget: 50000,
+            selectedStyles: new Set(),
+            optimizerActive: false
+        };
+
+        const slider = document.getElementById('budget-slider');
+        const budgetInput = document.getElementById('budget-manual-input');
+        const continueBtn = document.getElementById('continue-btn');
+        const presetBtns = document.querySelectorAll('.preset-btn');
+
+        // Helper to format currency
+        function formatINR(val) {
+            return new Intl.NumberFormat('en-IN').format(val);
+        }
+
+        // Helper to parse clean number from string
+        function parseCleanNumber(str) {
+            return parseInt(str.replace(/[^0-9]/g, '')) || 0;
+        }
+
+        // Update UI based on budget value
+        function updateBudgetUI(val, updateInput = true, updateSlider = true) {
+            state.budget = Math.min(Math.max(val, 0), 1000000); // Allow manual entry higher than slider max
+            
+            if (updateInput) {
+                budgetInput.value = formatINR(state.budget);
+            }
+            if (updateSlider) {
+                slider.value = Math.min(state.budget, 100000);
+            }
+
+            // Highlighting active presets
+            presetBtns.forEach(btn => {
+                const btnVal = parseInt(btn.getAttribute('data-value'));
+                if (btnVal === state.budget) {
+                    btn.classList.add('tag-active');
+                } else {
+                    btn.classList.remove('tag-active');
+                }
+            });
+        }
+
+        // Slider Event
+        slider.addEventListener('input', (e) => {
+            updateBudgetUI(parseInt(e.target.value), true, false);
+        });
+
+        // Manual Input Event
+        budgetInput.addEventListener('input', (e) => {
+            let cleanVal = parseCleanNumber(e.target.value);
+            updateBudgetUI(cleanVal, false, true);
+            // Don't format while typing to avoid cursor jumping, format on blur
+        });
+
+        budgetInput.addEventListener('blur', () => {
+            updateBudgetUI(state.budget, true, true);
+        });
+
+        // Preset Events
+        presetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = parseInt(btn.getAttribute('data-value'));
+                updateBudgetUI(val, true, true);
+            });
+        });
+
+        // Style Matrix Logic
+        function toggleStyle(btn) {
+            const styleName = btn.textContent;
+            if (state.selectedStyles.has(styleName)) {
+                state.selectedStyles.delete(styleName);
+                btn.classList.remove('tag-active');
+            } else {
+                state.selectedStyles.add(styleName);
+                btn.classList.add('tag-active');
+            }
+            updateButtonState();
+        }
+
+        function updateButtonState() {
+            if (state.selectedStyles.size > 0) {
+                continueBtn.removeAttribute('disabled');
+            } else {
+                continueBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        // Switch Logic
+        function toggleSwitch() {
+            state.optimizerActive = !state.optimizerActive;
+            const bg = document.getElementById('switch-bg');
+            const dot = document.getElementById('switch-dot');
+            if(state.optimizerActive) {
+                bg.classList.remove('bg-surface-container-highest');
+                bg.classList.add('bg-tertiary');
+                dot.classList.add('translate-x-6');
+            } else {
+                bg.classList.add('bg-surface-container-highest');
+                bg.classList.remove('bg-tertiary');
+                dot.classList.remove('translate-x-6');
+            }
+        }
+
+        // Overlay Logic
+        function openUploadOverlay() {
+            document.getElementById('upload-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUploadOverlay() {
+            document.getElementById('upload-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function simulateProcessing() {
+            document.getElementById('upload-stage-1').classList.add('hidden');
+            document.getElementById('upload-stage-2').classList.remove('hidden');
+            setTimeout(() => {
+                alert("Analysis Complete. Your personalized VOX vault is ready.");
+                closeUploadOverlay();
+            }, 2000);
+        }
+
+        // Initial setup
+        updateBudgetUI(state.budget);
+        updateButtonState();
+    </script>
+</body></html>

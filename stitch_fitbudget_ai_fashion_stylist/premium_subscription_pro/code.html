@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-tertiary": "#3c0091",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131313",
+                        "tertiary-container": "#000000",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed": "#e2e2e2",
+                        "on-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "outline-variant": "#4c4546",
+                        "outline": "#988e90",
+                        "tertiary": "#d0bcff",
+                        "surface-dim": "#131313",
+                        "surface-container": "#20201f",
+                        "on-tertiary-container": "#8556f0",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-primary-container": "#757575",
+                        "primary": "#c6c6c6",
+                        "surface-variant": "#353535",
+                        "inverse-on-surface": "#313030",
+                        "surface": "#131313",
+                        "primary-container": "#000000",
+                        "on-secondary-container": "#b4b5b5",
+                        "surface-container-highest": "#353535",
+                        "surface-bright": "#393939",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary": "#2f3131",
+                        "secondary-container": "#454747",
+                        "on-error": "#690005",
+                        "secondary": "#c6c6c7",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-tint": "#c6c6c6",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#5e5e5e",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-primary": "#303030",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-fixed": "#23005c",
+                        "on-surface-variant": "#cfc4c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "4rem",
+                        "stack-md": "2rem",
+                        "stack-sm": "1rem",
+                        "gutter": "1.5rem",
+                        "container-margin": "2rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .silver-border-gradient {
+            border: 1px solid transparent;
+            background-image: linear-gradient(to bottom right, #000, #000), linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+        }
+        .ai-glow-active {
+            box-shadow: 0 0 30px rgba(133, 86, 240, 0.25);
+        }
+        .best-value-glow {
+            box-shadow: 0 0 40px rgba(133, 86, 240, 0.4);
+            border: 1px solid rgba(133, 86, 240, 0.5);
+        }
+        .metallic-bg {
+            background: radial-gradient(circle at top right, #2a2a2a 0%, #131313 100%);
+        }
+        @keyframes pulse-violet {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .pulse-effect {
+            animation: pulse-violet 3s infinite ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background metallic-bg min-h-screen selection:bg-on-tertiary-container selection:text-white overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white/20">
+<img alt="User Profile" class="w-full h-full object-cover grayscale" data-alt="A high-contrast, moody fashion portrait of a stylish individual with a sharp jawline and sleek hair. The lighting is dramatic and cinematic, emphasizing textures and shadows against a dark, minimalist backdrop. The overall aesthetic is ultra-luxury and editorial, consistent with a high-end digital couture app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXwUBr8pmuHdJkQGiP_411cZVg1cqFX2nBRNfdRTHCikvOW9HptaJc3bM0xMYFGzsu8qz_o3YSVxae553AkuovViXl17Dy79h7L3s-qfaydC-uV3qkaQAp68qXHgoIBjTn0EAIM0m4QdLZWBCki4esSQ7Q-po6Z2H65-HAFnGn6fBBXyO97lUjGmHY1SNkaxtmMxWpeHFZqjiOEoJhwPeXVNAax2Wq58E4HV26DAkbjo1mCfEFpIFSloBXi-CE3JJChg91FHq0S17k"/>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-on-surface">VOX</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity text-2xl">shopping_bag</button>
+</header>
+<main class="pt-32 pb-40 px-container-margin max-w-5xl mx-auto">
+<!-- Hero Section -->
+<section class="text-center mb-16">
+<span class="inline-block px-4 py-1 rounded-full border border-outline/30 font-label-sm text-label-sm uppercase tracking-widest text-primary mb-6">FitBudget AI Pro</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 leading-tight">Elevate Your Digital<br/><span class="text-on-tertiary-container">Sartorial Identity</span></h2>
+<p class="font-body-lg text-body-lg text-outline max-w-xl mx-auto">Experience the intersection of haute couture and artificial intelligence. Personalized, hyper-realistic, and limitless.</p>
+</section>
+<!-- Pricing Cards Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+<!-- Monthly Card -->
+<div class="group cursor-pointer glass-card silver-border-gradient rounded-xl p-8 transition-all duration-500 hover:scale-[1.02] relative overflow-hidden" id="card-monthly" onclick="selectPlan('monthly')">
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-white/5 blur-3xl rounded-full"></div>
+<div class="mb-12">
+<h3 class="font-headline-md text-headline-md text-white mb-2">Monthly</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-light">₹</span>
+<span class="text-5xl font-bold tracking-tight">499</span>
+<span class="text-outline">/mo</span>
+</div>
+</div>
+<div class="space-y-4 mb-12">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Flexible access</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Full Pro feature set</span>
+</div>
+</div>
+<div class="w-full h-px bg-white/10 mb-8"></div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm uppercase text-outline tracking-wider">Basic Pro</span>
+<div class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center p-1">
+<div class="w-full h-full rounded-full bg-white opacity-0 transition-opacity duration-300" id="check-monthly"></div>
+</div>
+</div>
+</div>
+<!-- Annual Card -->
+<div class="group cursor-pointer glass-card silver-border-gradient rounded-xl p-8 transition-all duration-500 hover:scale-[1.02] relative overflow-hidden best-value-glow" id="card-annual" onclick="selectPlan('annual')">
+<div class="absolute top-4 right-4 bg-on-tertiary-container text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest pulse-effect">Best Value</div>
+<div class="absolute -bottom-24 -left-24 w-48 h-48 bg-on-tertiary-container/10 blur-3xl rounded-full"></div>
+<div class="mb-12">
+<h3 class="font-headline-md text-headline-md text-white mb-2">Annual</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-light">₹</span>
+<span class="text-5xl font-bold tracking-tight">3,999</span>
+<span class="text-outline">/yr</span>
+</div>
+<p class="text-on-tertiary-container font-label-sm text-label-sm mt-2">Save 33% yearly</p>
+</div>
+<div class="space-y-4 mb-12">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Priority AI Processing</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Offline Try-On Modes</span>
+</div>
+</div>
+<div class="w-full h-px bg-white/10 mb-8"></div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm uppercase text-outline tracking-wider">Ultimate Pro</span>
+<div class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center p-1">
+<div class="w-full h-full rounded-full bg-white opacity-100 transition-opacity duration-300" id="check-annual"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Features Bento -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
+<div class="glass-card p-6 rounded-xl flex items-start gap-5">
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">auto_fix_high</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-white text-lg mb-1">Unlimited Outfit Generations</h4>
+<p class="font-body-md text-body-md text-outline">Iterate infinitely with our proprietary AI to find your perfect aesthetic.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex items-start gap-5">
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">4k</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-white text-lg mb-1">Hyper-Realistic 4K Try-On</h4>
+<p class="font-body-md text-body-md text-outline">Virtual fitting with photographic precision and physics-based fabric simulation.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex items-start gap-5">
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">diamond</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-white text-lg mb-1">Exclusive Fashion Styles</h4>
+<p class="font-body-md text-body-md text-outline">Unlock archive collections and bespoke digital textures available only to Pro.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex items-start gap-5">
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">bolt</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-white text-lg mb-1">Early Access to Trends</h4>
+<p class="font-body-md text-body-md text-outline">Be the first to wear next season's silhouettes before they hit the global feed.</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="flex flex-col items-center gap-4">
+<button class="w-full md:w-auto md:min-w-[400px] bg-white text-black font-headline-md text-headline-md py-5 px-12 rounded-full transform transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                Elevate Now
+            </button>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-tighter">Cancel anytime. Secure checkout.</p>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe shadow-[0px_-4px_20px_rgba(133,86,240,0.15)]">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">Stylist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)] transition-all duration-200 scale-105" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        function selectPlan(plan) {
+            const monthlyCard = document.getElementById('card-monthly');
+            const annualCard = document.getElementById('card-annual');
+            const monthlyCheck = document.getElementById('check-monthly');
+            const annualCheck = document.getElementById('check-annual');
+
+            if (plan === 'monthly') {
+                monthlyCard.classList.add('best-value-glow');
+                annualCard.classList.remove('best-value-glow');
+                monthlyCheck.classList.remove('opacity-0');
+                monthlyCheck.classList.add('opacity-100');
+                annualCheck.classList.add('opacity-0');
+                annualCheck.classList.remove('opacity-100');
+            } else {
+                annualCard.classList.add('best-value-glow');
+                monthlyCard.classList.remove('best-value-glow');
+                annualCheck.classList.remove('opacity-0');
+                annualCheck.classList.add('opacity-100');
+                monthlyCheck.classList.add('opacity-0');
+                monthlyCheck.classList.remove('opacity-100');
+            }
+        }
+    </script>
+</body></html>

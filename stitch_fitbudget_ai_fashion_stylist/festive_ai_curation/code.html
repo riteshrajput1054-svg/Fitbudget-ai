@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Sora:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#131313",
+                    "surface-container-high": "#2a2a2a",
+                    "primary": "#c6c6c6",
+                    "surface-variant": "#353535",
+                    "outline": "#988e90",
+                    "on-background": "#e5e2e1",
+                    "on-tertiary-fixed": "#23005c",
+                    "error": "#ffb4ab",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#1b1b1b",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary": "#3c0091",
+                    "background": "#131313",
+                    "primary-container": "#000000",
+                    "outline-variant": "#4c4546",
+                    "on-primary-fixed-variant": "#474747",
+                    "inverse-primary": "#5e5e5e",
+                    "on-tertiary-container": "#8556f0",
+                    "surface-dim": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "inverse-on-surface": "#313030",
+                    "primary-fixed": "#e2e2e2",
+                    "on-primary": "#303030",
+                    "surface-bright": "#393939",
+                    "on-secondary": "#2f3131",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-surface": "#e5e2e1",
+                    "inverse-surface": "#e5e2e1",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#454747",
+                    "tertiary-container": "#000000",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface-container": "#20201f",
+                    "surface-container-low": "#1c1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "2rem",
+                    "stack-sm": "1rem",
+                    "stack-md": "2rem",
+                    "stack-lg": "4rem",
+                    "gutter": "1.5rem"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-border-glow {
+            position: relative;
+            border-radius: 0.75rem;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(133, 86, 240, 0.5), rgba(0, 255, 255, 0.2));
+        }
+        .ai-pulse {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(133, 86, 240, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(133, 86, 240, 0.5); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A high-fashion portrait of a sophisticated man with a sharp jawline, set against a dark, moody background. The lighting is dramatic, highlighting the contours of his face and the premium texture of his skin. The aesthetic is clean and luxurious, consistent with a high-end fashion editorial look, utilizing deep blacks and subtle silver highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW10yHlXuhlqabi2t-4RFJ612au6R0ESmiVst5r_rjj6WIZLr6Bte7gxcDUuXWSru_18zNlK9mMdjg1FDbIaVbavFQwTtbp85lag2AH_xttEgL0k4UYeJeuzfXT8LYA1TUGWj6oh64qFUyMnz3Fcg7SgUh65wnR67xtp5nQTNJVIXgF4ZxqU22-WpAO2CbKEQNyw6pEEW1c8BtYEVYcADh7Kvj4u3vby8RtoKzHu9ltayd2W0tk7Fcxq19_vlmqWArPzQhds0g8afa"/>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-on-surface">VOX</h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity text-2xl" data-icon="shopping_bag">shopping_bag</button>
+</div>
+</header>
+<main class="pt-28 px-4 md:px-container-margin max-w-7xl mx-auto space-y-stack-lg">
+<!-- Hero Section: Virtual Try-On -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Display -->
+<div class="lg:col-span-7 relative group">
+<div class="aspect-[3/4] rounded-xl overflow-hidden glass relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A premium full-body shot of a model wearing an intricately designed modern Sherwani in midnight blue with silver embroidery. The setting is a minimalist, high-tech digital atelier with soft violet atmospheric lighting. The image captures the texture of the silk and the precision of the tailoring, reflecting a futuristic yet traditional luxury aesthetic." id="main-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhWeuXSNHQqldEY94smhur7ROpZqYydoqjDoUZmFD649_8EqsMc0vUn5WAfhBq20E1XfvQ8J0YY3CiZCTeKNNmrJXYKyHbpQ1j-ebyTfk9hCSqgSArmwM5VdYy1xMGPBl7vnCwYSIo9ewOcQTmTpaPK-EpQECqKMm40eT-lMNWi1b7AQSsN6vSKO22w-7gQBoc6a43d52vmtDWTu55R7MG1roQH6qd7ekBZTWPAMgwBvLU7DxlfdpnqNEiKZib1Vd6jT4txkLqY3Od"/>
+<!-- AI Badge -->
+<div class="absolute top-6 left-6 px-4 py-2 glass rounded-full flex items-center gap-2 ai-pulse">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-on-tertiary-container uppercase">AI Virtual Try-On Active</span>
+</div>
+<!-- Interactions -->
+<div class="absolute bottom-6 inset-x-6 flex justify-between items-end">
+<div class="space-y-2">
+<h2 class="font-headline-md text-white">Midnight 'Vastra' Sherwani</h2>
+<p class="text-on-surface-variant text-body-md">By Sabyasachi Luxe</p>
+</div>
+<button class="bg-white text-black px-8 py-4 rounded-full font-label-sm hover:scale-105 transition-transform">
+                            VIEW 360°
+                        </button>
+</div>
+</div>
+</div>
+<!-- Side Bento Column -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Stylist Insights -->
+<div class="glass p-8 rounded-xl flex-1 space-y-6">
+<div class="flex items-center gap-3 text-tertiary">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<h3 class="font-label-sm uppercase tracking-widest">Stylist Insights</h3>
+</div>
+<p class="font-headline-md leading-snug">"The structured silhouette of this Sherwani demands authoritative accessories."</p>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-4 rounded-lg bg-white/5 border border-white/5">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<div>
+<p class="font-label-sm text-white">JODHPURI BOOTS</p>
+<p class="text-body-md text-on-surface-variant">Opt for matte black leather with silver buckles to ground the reflective fabric.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-lg bg-white/5 border border-white/5">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<div>
+<p class="font-label-sm text-white">EMERALD JEWELRY</p>
+<p class="text-body-md text-on-surface-variant">A single layered Zambian emerald mala will provide a royal contrast to the midnight blue.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Price Breakdown & Purchase -->
+<div class="gradient-border-glow">
+<div class="bg-surface-container-lowest p-8 rounded-xl space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-sm text-outline uppercase mb-1">Total Look Value</p>
+<p class="text-display-lg-mobile font-display-lg">₹1,84,500</p>
+</div>
+<span class="text-on-tertiary-container font-label-sm mb-2">EST. TAX INCL.</span>
+</div>
+<div class="h-px bg-white/10 w-full"></div>
+<div class="space-y-4">
+<a class="flex justify-between items-center group" href="#">
+<span class="text-body-md text-on-surface-variant group-hover:text-white transition-colors">Myntra Luxe</span>
+<div class="flex items-center gap-2">
+<span class="text-white font-semibold">₹1,25,000</span>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="north_east">north_east</span>
+</div>
+</a>
+<a class="flex justify-between items-center group" href="#">
+<span class="text-body-md text-on-surface-variant group-hover:text-white transition-colors">Ajio Gold</span>
+<div class="flex items-center gap-2">
+<span class="text-white font-semibold">₹59,500</span>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="north_east">north_east</span>
+</div>
+</a>
+</div>
+<button class="w-full bg-white text-black py-5 rounded-lg font-label-sm hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+                            SHOP THE ENTIRE LOOK
+                            <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Alternative Recommendations -->
+<section class="space-y-8">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md">Suggested Alternatives</h3>
+<button class="text-primary font-label-sm uppercase flex items-center gap-2">
+                    Refresh Options <span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter overflow-x-auto hide-scrollbar">
+<!-- Item 1 -->
+<div class="space-y-4 min-w-[240px]">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative glass group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A high-fashion editorial photo of a designer saree in ethereal ivory silk with gold zardozi borders. The saree is draped elegantly on a mannequin in a high-end luxury boutique with minimalist concrete walls and dramatic spotlighting. The overall mood is timeless, sophisticated, and reflects a modern interpretation of traditional Indian couture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1zpvkyTjdE3b_ljCfwLy-WkV6ssLTCV2Msjzj6lbWIZcvrMtQb1FHLvw8l7pTtUEqlkau91sGcT44tsIC4_AGQ1-1Si6Bv0oeZgJH_VWpyeRYqIQZcqAl6rzXEXWx80Uad20TPtQ9qXI6SfCCvDJSWBpCcsx-rdwmkl9qOAPxam036jgoZz73l4fldTDGc5XoNpHB_TDY9j3ud5zYO-nUvpwDAR9aMUA_3SF8wFdSuox2jVJn5m9dqZTpwPfKXmQNAy3CmKsP8YC"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black px-4 py-2 rounded-full font-label-sm scale-90 group-hover:scale-100 transition-transform">TRY ON</button>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-outline uppercase">Raw Mango</p>
+<p class="text-body-md text-white">Ivory Zardozi Saree</p>
+<p class="text-body-md text-primary mt-1">₹85,000</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="space-y-4 min-w-[240px]">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative glass group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up shot of premium black Jodhpuri boots with polished silver buckles and hand-stitched detailing. The boots are resting on a dark marble surface with soft, cinematic lighting that emphasizes the quality of the leather. The aesthetic is ultra-modern and masculine, fitting into a high-net-worth individual's digital wardrobe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjewQXw2BExjwdRzXc-nov6VeeAQMML0V5vWtuknhZ51fTVWmGw5qaqzraRmxxuZ35ZMbx46A6TlUvf_O_EBjFeh_gF0Dz1mU0u3LKrJCrDPJvg3V42tcRvAD0rnSmSBqD3gHMwrzE-5g9Wx06wyCNoYVspafiYPdGuUkxDf86HiUN5gvTLVX4UKGc0kwjDWZEr-bHdJIV3tEX13XwvD6r0wCEH9Q6jwhNfn9r6s-VgN1scXHlcpJPXOpvTtwDCMqn_0FikCjXTreR"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black px-4 py-2 rounded-full font-label-sm scale-90 group-hover:scale-100 transition-transform">ADD TO LOOK</button>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-outline uppercase">Berluti India</p>
+<p class="text-body-md text-white">Matte Leather Jodhpuris</p>
+<p class="text-body-md text-primary mt-1">₹1,12,000</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="space-y-4 min-w-[240px]">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative glass group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A stunning piece of emerald jewelry featuring a deep green Zambian emerald pendant on a layered platinum chain. The jewelry is presented on a black velvet bust in a dark, high-fashion setting. The lighting is pinpoint sharp, creating brilliant reflections on the gemstone facets, evoking a sense of visionary luxury and exclusivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAshVqw7Pt-n8b9osV1czkOHHNPtmBLsLuM_Mb2jq0x7AzqKBf0HiqxLMuqt0YBssFrA66aCM4N8WC7ksdv1DUm_w4Hnj5qS9qVcQNS6JL3YUPPCo96nGd5ZPcfNsPNW3CIVQOZEZU8-deRuo3j6qQ0UTnF4hMSTuqF73GUbEgjZeMtBOz0zxRxQXXczoAU6r4K-Pfmtq5PnRGGimEbFy_LX8ewEXNeUxfm1KWgB5kU01EA-K8zG1K-06ZKEMNrLOAFJzFJejclDZc4"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black px-4 py-2 rounded-full font-label-sm scale-90 group-hover:scale-100 transition-transform">VIEW DETAILS</button>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-outline uppercase">Tanishq Rivaah</p>
+<p class="text-body-md text-white">Zambian Emerald Mala</p>
+<p class="text-body-md text-primary mt-1">₹2,45,000</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="space-y-4 min-w-[240px]">
+<div class="aspect-[4/5] rounded-xl overflow-hidden relative glass group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sleek pair of high-end designer sneakers in a silver and white colorway, reflecting a modern fashion-forward tech enthusiast's style. The sneakers are shot in a clean, minimalist studio environment with high-key lighting. The design is precise and cutting-edge, appealing to the digital couture aesthetic of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa-u67CIMGE5JBsrdr6G-e2V03jHEDUjONpYO47gqTFOjHjdFJF-H7UtFv4eNIA4RH2Xm8B2sDJ98pCPAHO3HQGvziAdCThwZZYmYtpMX3NU1t5iBkVOQ6X6c8KUU1LF2uCxDGptObR5WqlDaXhmtcS4TkfLSEAS7PQKqjNSxQUELoHj-7KixU_Cz2EPdyaf8y7qUKPNLojoUBVtkY50FxTiysJzGu_fdI3a2YHKUvdHImDfZd1feMAsLaVPC8aOSxzRir3gnP3T-o"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white text-black px-4 py-2 rounded-full font-label-sm scale-90 group-hover:scale-100 transition-transform">TRY ON</button>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-outline uppercase">Balenciaga</p>
+<p class="text-body-md text-white">Metallic Runner 2.0</p>
+<p class="text-body-md text-primary mt-1">₹92,000</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 shadow-[0px_-4px_20px_rgba(133,86,240,0.15)] flex justify-around items-center h-20 px-4 pb-safe">
+<button class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)] scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Stylist</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interaction for the Main Preview Image
+        const previewImg = document.getElementById('main-preview');
+        previewImg.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = previewImg.getBoundingClientRect();
+            const x = (e.clientX - left) / width;
+            const y = (e.clientY - top) / height;
+            previewImg.style.transformOrigin = `${x * 100}% ${y * 100}%`;
+        });
+    </script>
+</body></html>

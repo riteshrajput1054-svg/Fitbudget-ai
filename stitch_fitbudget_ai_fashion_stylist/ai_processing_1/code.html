@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FitBudget AI - Processing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Sora:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        @keyframes scan {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(560px); opacity: 1; } /* Adjusted for container height */
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(133, 86, 240, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(133, 86, 240, 0.4); }
+        }
+
+        @keyframes text-pulse {
+            0%, 100% { text-shadow: 0 0 10px rgba(133, 86, 240, 0.5); transform: scale(1); }
+            50% { text-shadow: 0 0 25px rgba(133, 86, 240, 0.8); transform: scale(1.02); }
+        }
+
+        @keyframes grid-drift {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 40px 40px; }
+        }
+
+        @keyframes particle-drift {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+        }
+
+        @keyframes shimmer-overlay {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+
+        .scanner-line {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #d0bcff, #8556f0, #d0bcff, transparent);
+            box-shadow: 0 0 20px #8556f0, 0 0 40px rgba(133, 86, 240, 0.5);
+            animation: scan 4s ease-in-out infinite;
+            z-index: 30;
+        }
+
+        /* Illumination effect that follows the scanner */
+        .scanner-glow {
+            position: absolute;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, rgba(133, 86, 240, 0.15), transparent);
+            transform: translateY(-50%);
+            pointer-events: none;
+            animation: scan 4s ease-in-out infinite;
+            z-index: 25;
+        }
+
+        .glass-card {
+            background: rgba(28, 27, 27, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-msg {
+            animation: text-pulse 2s infinite ease-in-out;
+        }
+
+        .animated-grid {
+            background-image: 
+                linear-gradient(rgba(133, 86, 240, 0.15) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(133, 86, 240, 0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: grid-drift 15s linear infinite;
+        }
+
+        .particle {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 4px #d0bcff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e9ddff",
+                      "background": "#131313",
+                      "on-background": "#e5e2e1",
+                      "error": "#ffb4ab",
+                      "on-tertiary": "#3c0091",
+                      "on-surface-variant": "#cfc4c5",
+                      "tertiary-container": "#000000",
+                      "on-tertiary-fixed": "#23005c",
+                      "surface-bright": "#393939",
+                      "surface-container-high": "#2a2a2a",
+                      "on-secondary": "#2f3131",
+                      "error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-container": "#000000",
+                      "inverse-surface": "#e5e2e1",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "primary": "#c6c6c6",
+                      "surface-tint": "#c6c6c6",
+                      "surface": "#131313",
+                      "outline-variant": "#4c4546",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#313030",
+                      "primary-fixed": "#e2e2e2",
+                      "surface-dim": "#131313",
+                      "on-primary-fixed": "#1b1b1b",
+                      "on-primary": "#303030",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "on-primary-fixed-variant": "#474747",
+                      "secondary-fixed": "#e2e2e2",
+                      "outline": "#988e90",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "on-surface": "#e5e2e1",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-container": "#20201f",
+                      "on-error-container": "#ffdad6",
+                      "secondary-container": "#454747",
+                      "secondary": "#c6c6c7",
+                      "inverse-primary": "#5e5e5e",
+                      "surface-variant": "#353535",
+                      "tertiary": "#d0bcff",
+                      "on-secondary-fixed-variant": "#454747",
+                      "on-tertiary-container": "#8556f0",
+                      "surface-container-highest": "#353535",
+                      "on-secondary-container": "#b4b5b5",
+                      "on-primary-container": "#757575"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1.5rem",
+                      "stack-md": "2rem",
+                      "stack-sm": "1rem",
+                      "stack-lg": "4rem",
+                      "container-margin": "2rem"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Sora"],
+                      "display-lg": ["Sora"],
+                      "display-lg-mobile": ["Sora"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-hidden">
+<!-- Header / Brand -->
+<header class="fixed top-0 w-full z-50 flex justify-center items-center h-20 px-container-margin">
+<div class="flex items-center gap-3">
+<img alt="FitBudget AI Logo" class="h-8 w-8" src="https://lh3.googleusercontent.com/aida/ADBb0uhhOe4SIy4MWJcKUeCo60Y-4io_WLr-kfsxA7dpNTP2zZ3cy1FmDkJ2fmxE26qRT6GGXP_xKA5chzrXj__cqYPKK3gW5BNSPGYPr-MNXpbG88VXVMvWJFXGAZTw244Ngmo4jBWiKBlPIf8YFvTNnyTevp74WbiM8dAOOyLtQ1o0rW8lZG2HxlxvqWG5yHEK1-ikip0BIWsb60c6ZRgEwMvfsmm2LZAH2ZeNG5yXsTqzfOQKWIiX62epWsDY"/>
+<span class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-on-surface uppercase">VOX</span>
+</div>
+</header>
+<!-- Main Processing Area -->
+<main class="flex-grow flex flex-col items-center justify-center pt-24 px-container-margin pb-32">
+<!-- Silhouette Visual Container -->
+<div class="relative w-full max-w-[280px] aspect-[1/2] rounded-[40px] glass-card overflow-hidden mb-12" id="particle-container" style="animation: pulse-glow 4s infinite ease-in-out;">
+<!-- Placeholder for User Silhouette -->
+<div class="absolute inset-0 flex items-center justify-center opacity-40 mix-blend-screen transition-opacity duration-1000">
+<img alt="A high-contrast full-body silhouette of a fashionable person in a studio setting" class="h-full w-full object-cover object-center grayscale contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbvLcDmCvh9K2dBtUiqd2PYR4MFI1w1mY3jfBl1M4fcQo4fdjkucmNXWP56oJTS8y_QkPVr2dbl4bmtrYTfURQereLxQWCBL0AiCA04TITteCUDpkThpd6s2tFsAd68R7JCdmIrPirh3zM7cSRhItdmSQRCMl9xxjZ3ai_zEdnLSl6qamv8lXxF2aM7uBHY1pFrZVElpvHl7KGW5NLwyW4YIc2yYY5d6fH6w849H2TiBrNRdfuLzGa7MWhZnaSkoGoftUWoYP1qz1q"/>
+</div>
+<!-- Animated Grid Overlay -->
+<div class="absolute inset-0 opacity-20 pointer-events-none animated-grid"></div>
+<!-- Horizontal Laser Scanner & Shimmer Glow -->
+<div class="scanner-glow absolute top-0 left-0"></div>
+<div class="scanner-line absolute top-0 left-0 w-full"></div>
+<!-- Analysis Points -->
+<div class="absolute top-[20%] left-[30%] h-2 w-2 rounded-full bg-tertiary shadow-[0_0_12px_#d0bcff] z-40"></div>
+<div class="absolute top-[45%] right-[25%] h-2 w-2 rounded-full bg-tertiary shadow-[0_0_12px_#d0bcff] z-40"></div>
+<div class="absolute bottom-[30%] left-[40%] h-2 w-2 rounded-full bg-tertiary shadow-[0_0_12px_#d0bcff] z-40"></div>
+<!-- Shimmering Layer -->
+<div class="absolute inset-0 bg-gradient-to-t from-transparent via-tertiary/5 to-transparent pointer-events-none" style="animation: shimmer-overlay 3s infinite;"></div>
+</div>
+<!-- Dynamic Status Updates -->
+<div class="w-full text-center space-y-6">
+<div class="h-12 overflow-hidden">
+<div class="transition-transform duration-700 cubic-bezier(0.4, 0, 0.2, 1)" id="status-container">
+<div class="status-msg py-2 font-headline-md text-headline-md text-on-tertiary-container">Analyzing silhouette...</div>
+<div class="status-msg py-2 font-headline-md text-headline-md text-on-tertiary-container">Mapping body proportions...</div>
+<div class="status-msg py-2 font-headline-md text-headline-md text-on-tertiary-container">Cross-referencing trends...</div>
+<div class="status-msg py-2 font-headline-md text-headline-md text-on-tertiary-container">Optimizing for ₹3,000 budget...</div>
+</div>
+</div>
+<!-- Budget Constraint Chip -->
+<div class="flex justify-center">
+<div class="px-4 py-2 rounded-full border border-white/10 glass-card inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Budget: ₹3,000 Limit</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Controls -->
+<footer class="fixed bottom-0 w-full p-container-margin z-50">
+<button class="w-full py-5 rounded-xl border border-white/10 glass-card font-label-sm text-label-sm text-on-surface uppercase tracking-widest hover:bg-white/5 active:scale-95 transition-all duration-300">
+        Cancel Processing
+    </button>
+<div class="h-safe"></div>
+</footer>
+<script>
+    // Cycle through text updates
+    const container = document.getElementById('status-container');
+    const messages = document.querySelectorAll('.status-msg');
+    let currentIndex = 0;
+
+    function updateStatus() {
+        currentIndex = (currentIndex + 1) % messages.length;
+        const offset = currentIndex * -48; // h-12 = 48px
+        container.style.transform = `translateY(${offset}px)`;
+    }
+
+    setInterval(updateStatus, 3000);
+
+    // Particle System Implementation
+    const particleContainer = document.getElementById('particle-container');
+    
+    function createParticle() {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size
+        const size = Math.random() * 3 + 1 + 'px';
+        particle.style.width = size;
+        particle.style.height = size;
+        
+        // Random starting position
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 80 + 20 + '%';
+        
+        // Random animation duration
+        const duration = Math.random() * 3 + 2;
+        particle.style.animation = `particle-drift ${duration}s ease-out forwards`;
+        
+        // Random opacity/color variation
+        particle.style.backgroundColor = Math.random() > 0.5 ? '#d0bcff' : '#ffffff';
+        particle.style.opacity = Math.random() * 0.5 + 0.3;
+
+        particleContainer.appendChild(particle);
+        
+        // Clean up
+        setTimeout(() => {
+            particle.remove();
+        }, duration * 1000);
+    }
+
+    // Continuously generate particles
+    setInterval(createParticle, 400);
+
+    // Initial burst
+    for(let i=0; i<10; i++) {
+        setTimeout(createParticle, i * 100);
+    }
+</script>
+</body></html>

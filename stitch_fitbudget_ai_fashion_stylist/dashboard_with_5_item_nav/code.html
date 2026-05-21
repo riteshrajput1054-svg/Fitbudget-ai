@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX - Digital Couture Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-fixed": "#1b1b1b",
+                    "background": "#131313",
+                    "on-tertiary": "#3c0091",
+                    "primary-container": "#000000",
+                    "surface": "#131313",
+                    "primary": "#c6c6c6",
+                    "surface-container-high": "#2a2a2a",
+                    "on-background": "#e5e2e1",
+                    "surface-variant": "#353535",
+                    "outline": "#988e90",
+                    "on-tertiary-fixed": "#23005c",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-surface-variant": "#cfc4c5",
+                    "surface-container-highest": "#353535",
+                    "surface-tint": "#c6c6c6",
+                    "secondary-container": "#454747",
+                    "tertiary": "#d0bcff",
+                    "on-primary-container": "#757575",
+                    "on-primary-fixed-variant": "#474747",
+                    "outline-variant": "#4c4546",
+                    "inverse-primary": "#5e5e5e",
+                    "on-tertiary-container": "#8556f0",
+                    "surface-dim": "#131313",
+                    "on-secondary": "#2f3131",
+                    "on-surface": "#e5e2e1",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "secondary": "#c6c6c7",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-primary": "#303030",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-bright": "#393939",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface-container": "#20201f",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-secondary-fixed-variant": "#454747",
+                    "tertiary-container": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1.5rem",
+                    "container-margin": "2rem",
+                    "stack-md": "2rem",
+                    "stack-sm": "1rem",
+                    "stack-lg": "4rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #131313; color: #e5e2e1; }
+        .glass-card {
+            background: rgba(42, 42, 42, 0.4);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.2);
+        }
+        .hairline-border {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-border-button {
+            position: relative;
+            background: #131313;
+            border-radius: 0.75rem;
+        }
+        .gradient-border-button::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 0.75rem;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md pb-24 overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden hairline-border">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a stylish person with a neutral expression, captured in high-contrast cinematic lighting. The setting is a dark, minimalist studio with subtle violet rim lighting reflecting the brand's luxury AI aesthetic. The image is crisp, modern, and desaturated to fit a premium black-and-white fashion editorial vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD79S32lweh_JH2KAd3WkQ6nrn533scad2BCjO504Yb5zAOctUoAytKwQ_2H77ybDcxsrh5vEiF0wbzUuRRMCz-Sy2diNqvNylcVbogGTS20AzU1O66Gz6qYc4YOS_kvIbV5rUuP6s12z9y7kqbEL0bBvFp9kjCuFtoB2hVWj7D-xG8zkCMYpRgRgbMMFvHHSCON4aPvFtpO6lCBcjPH9hroR4y59NvdjC7cEjh95u4KzaJfcJpXdFApeImwtZ4V6P8CJdNH_bXJW5g"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">HELLO, ALEX</p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-on-surface leading-none md:text-headline-md">VOX</h1>
+</div>
+</div>
+<button class="w-12 h-12 flex items-center justify-center glass-card rounded-full hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</header>
+<main class="pt-24 px-container-margin space-y-stack-lg">
+<!-- Hero Section: Inspiration -->
+<section class="mt-4">
+<div class="relative w-full aspect-[4/5] md:aspect-[21/9] rounded-xl overflow-hidden glass-card group cursor-pointer">
+<img alt="Daily Inspiration" class="w-full h-full object-cover grayscale brightness-75 group-hover:scale-105 transition-transform duration-700" data-alt="A high-fashion editorial shot of a model wearing avant-garde digital couture garments in a vast, dark architectural space. The lighting is dramatic and directional, casting long shadows and creating a mysterious, ultra-luxury atmosphere. The color palette is dominated by deep blacks and cool grays, with a faint violet aura suggesting AI-driven design intervention." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvaJcxlHOgmkE8cmGBmyTBziOjXalYI-zkbyU8xFyvpJUyBlmpzImIoojTJifEwzrZhRrGnGBklFmd2QZ2zyk8617XIIpjEVPUAoFUMXeO98AqVXHqSgvYt0qXD0at-OorPp9UurX090LzUpHPNCiPFUhNFE2lh-GwX6HHOPgRw9HE9_dJcLXJPolgRbpU_zFUjKkjDXfew3MRs5aV2IUvL0G8La-LTGC5uWUsBOiYdEYTvzXaxiD8Oh2qFH3WmcWnVA2gVvFL83YC"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+<span class="font-label-sm text-label-sm text-tertiary mb-2 uppercase tracking-widest">Today's Focus</span>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:text-display-lg text-on-surface mb-4">Your Daily Style<br/>Inspiration</h2>
+<div class="flex gap-4">
+<button class="bg-on-surface text-background px-6 py-3 rounded-full font-label-sm text-label-sm hover:scale-102 transition-transform">EXPLORE EDITORIAL</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Start New Styling Section -->
+<section class="space-y-stack-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Start New Styling</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<button class="glass-card p-8 rounded-xl flex flex-col items-center justify-center gap-4 group hairline-border hover:bg-white/5 transition-all ai-glow">
+<div class="w-16 h-16 rounded-full bg-on-tertiary-container/10 border border-on-tertiary-container/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-tertiary-container text-4xl" data-icon="add">add</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md">New Session</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">AI-ASSISTED CURATION</p>
+</div>
+</button>
+<button class="glass-card p-8 rounded-xl flex flex-col items-center justify-center gap-4 group hairline-border hover:bg-white/5 transition-all">
+<div class="w-16 h-16 rounded-full bg-on-primary-container/20 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface text-4xl" data-icon="upload">upload</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md">Upload Photo</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">ANALYZE YOUR PIECES</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Trending Styles Section -->
+<section class="space-y-stack-sm pb-12">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Trending Styles</h3>
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors">VIEW ALL</button>
+</div>
+<div class="flex gap-6 overflow-x-auto no-scrollbar snap-x -mx-container-margin px-container-margin">
+<!-- Casual -->
+<div class="snap-start flex-shrink-0 w-72 group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden glass-card hairline-border mb-4">
+<img alt="Casual Style" class="w-full h-full object-cover grayscale group-hover:scale-110 group-hover:grayscale-0 transition-all duration-500" data-alt="A minimalist streetwear outfit featuring high-quality oversized textures in muted charcoal and slate colors. The model is standing in a brightly lit industrial loft with large windows and sharp shadows. The aesthetic is clean, expensive, and modern, aligning with a premium digital fashion interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBi15dEyGY0pN8ZyNuzHgJUskQ8WS8cyEzqNqXt0D4Hk2yCSayUAYPISN5FYmesTnKMEEVuh1NqZxv4kWuUdaEqywfw1eb6dfp2ADGAZkhPnE42c74JOtQx-7-i22uAqDAaNsgsauH-Tl0jKNbxi6vGXagSswJA8y2dnw-y7xNlpXpTTe4YCNe4FnHjVwOptTShClDe57jcS7Wfs1R3GNbD0Qp9-nsxnJYQdD-NaNebCK6NSSZLFv60FQcv6D0Q2L6jV0ahGEjI8Eu"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-black/40 backdrop-blur-md rounded-full font-label-sm text-label-sm border border-white/10">CASUAL</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">Effortless Noir</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">12.4k LOOKS</p>
+</div>
+<!-- Streetwear -->
+<div class="snap-start flex-shrink-0 w-72 group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden glass-card hairline-border mb-4">
+<img alt="Streetwear Style" class="w-full h-full object-cover grayscale group-hover:scale-110 group-hover:grayscale-0 transition-all duration-500" data-alt="An urban streetwear fashion scene at dusk, featuring techwear-inspired garments with subtle reflective accents. The background shows blurred city lights and neon signs in cool violet and blue tones. The photography is high-contrast and sharp, emphasizing the sleek, futuristic design of the clothing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGmqXW9dm5GW-UL_N553KAGdR9viOYyJiy4t7xkhOBk8zUskULecqs24TvlCTwrz2n6WWbN24_a_wt4h3ldLYXtNuDNuTbsxz_xoTCEApX7-TLAVz4XlVxzzikRkx0MP9AnEslsXrB8yWBLPSKpIyPg7glFNKfq6MqAKB5p37-vnqdRg6hTLxrH3Ua5GEXPaDtIrSVarLAOXhXM4yhp1tOnHWUY4GfnzR3uNbbNjPgWnnlho9zALWnVFY8PqZJlsdUcHLQh1wWC8_s"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-black/40 backdrop-blur-md rounded-full font-label-sm text-label-sm border border-white/10">STREET</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">Urban Tech-Reflex</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">8.9k LOOKS</p>
+</div>
+<!-- Minimal -->
+<div class="snap-start flex-shrink-0 w-72 group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden glass-card hairline-border mb-4">
+<img alt="Minimalist Style" class="w-full h-full object-cover grayscale group-hover:scale-110 group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of luxury minimalism featuring a single high-neck cashmere sweater in deep obsidian. The background is a flat, matte gray, creating a focus on the premium texture and silhouette. The mood is quiet and sophisticated, with soft, diffused lighting that highlights the elegant simplicity of the garment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl2t4Jt-K3UJ7HSSCgELfrWMEFwMbVfvAOzz35TEdtQSyfrZ7gdkFmHRqVTUVgKewL0LhSc97pS0w9kuy5I3eYSZI9Jqe0t3fmBKYppYnEgMEZ3RjrP7GTz5PzIQWmiTdSusipCrqIseYd1hUcXW5LHV0Khzex6jtJZ65l1qqAr-ERq--vEM8-4mNejqCowEa46-o_uDBLQ79XhuB5zsozBM45ckhJ4dGhtzCxf2rNDQE3Wuob5Lpxe8NxPuUrpWBnJPieFYOJtOpL"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-black/40 backdrop-blur-md rounded-full font-label-sm text-label-sm border border-white/10">MINIMAL</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">Pure Obsidian</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">21.0k LOOKS</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe">
+<a class="flex flex-col items-center justify-center text-[#A855F7] drop-shadow-[0_0_8px_rgba(168,85,247,0.8)] font-bold scale-110 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Generate</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Trends</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for AI Glow pulsing
+        const aiButtons = document.querySelectorAll('.ai-glow');
+        aiButtons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.boxShadow = '0 0 30px rgba(133, 86, 240, 0.4)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.boxShadow = '0 0 20px rgba(133, 86, 240, 0.2)';
+            });
+        });
+
+        // Smooth scroll snap behavior adjustment
+        const scrollContainer = document.querySelector('.no-scrollbar');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        scrollContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - scrollContainer.offsetLeft;
+            scrollLeft = scrollContainer.scrollLeft;
+        });
+        scrollContainer.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+        scrollContainer.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+        scrollContainer.addEventListener('mousemove', (e) => {
+            if(!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - scrollContainer.offsetLeft;
+            const walk = (x - startX) * 2;
+            scrollContainer.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body></html>

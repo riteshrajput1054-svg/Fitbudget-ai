@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX | Style Preferences</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-border:focus-within {
+            border-color: #8556f0;
+            box-shadow: 0 0 15px rgba(133, 86, 240, 0.3);
+        }
+        .aesthetic-card input:checked + .card-content {
+            border-color: #e5e2e1;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .aesthetic-card input:checked + .card-content .check-icon {
+            opacity: 1;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(133, 86, 240, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "primary": "#c6c6c6",
+                        "surface-variant": "#353535",
+                        "outline": "#988e90",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed": "#23005c",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#3c0091",
+                        "background": "#131313",
+                        "primary-container": "#000000",
+                        "outline-variant": "#4c4546",
+                        "on-primary-fixed-variant": "#474747",
+                        "inverse-primary": "#5e5e5e",
+                        "on-tertiary-container": "#8556f0",
+                        "surface-dim": "#131313",
+                        "on-secondary-container": "#b4b5b5",
+                        "tertiary-fixed": "#e9ddff",
+                        "surface-tint": "#c6c6c6",
+                        "surface-container-highest": "#353535",
+                        "secondary-container": "#454747",
+                        "on-surface-variant": "#cfc4c5",
+                        "on-primary-container": "#757575",
+                        "tertiary": "#d0bcff",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary": "#c6c6c7",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary": "#303030",
+                        "surface-bright": "#393939",
+                        "on-secondary": "#2f3131",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-container": "#000000",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "surface-container": "#20201f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "2rem",
+                        "stack-sm": "1rem",
+                        "stack-md": "2rem",
+                        "stack-lg": "4rem",
+                        "gutter": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "display-lg-mobile": ["Sora"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface cursor-pointer">arrow_back</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-on-surface uppercase">VOX</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-white/10">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional studio portrait of a sophisticated Indian man with a well-groomed beard, wearing a high-collared charcoal designer jacket. The lighting is dramatic and moody, utilizing high contrast to highlight facial features against a pitch-black background. The overall aesthetic is ultra-luxury, modern, and fashion-forward, aligning with a premium digital couture brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvd-CQhcgcUmnLyu-cXTjtWODKzz6z8ud6Jq_2GFqAHVpgObsJfwvfoCF_kwxxAsgH2UgxXPEijOE7J5LpxhKzZc9mfT6-Xzh4K-02fvZDrBupZq6GUWsJieZ9YfPgWn7e6BFGtIDcatbjXGYXO9LciyZ-7Q6veB1FE3naK-uk-UQi4yBVFFXbrsyZP2hOnpUZwhvz8aG7L7gkI6pkCF728PaJUssfEfgY75Sq1SpuryiD9AvOdPQzDK7VXiDJnqcFPmsvU6-1Kp-t"/>
+</div>
+</div>
+</header>
+<main class="mt-24 mb-32 px-container-margin max-w-screen-xl mx-auto">
+<section class="mb-stack-lg">
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-2">CURATING YOUR IDENTITY</p>
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mb-stack-sm">Tailor Your Aesthetic</h2>
+<p class="text-on-surface-variant max-w-2xl">Define your sartorial footprint. Our AI Stylist leverages these preferences to architect your exclusive digital wardrobe.</p>
+</section>
+<!-- Aesthetic Selection (Bento Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Royal Heritage -->
+<label class="aesthetic-card relative group cursor-pointer h-80 overflow-hidden rounded-xl border border-white/10 transition-all hover:scale-[1.02]">
+<input checked="" class="hidden peer" type="checkbox"/>
+<div class="card-content absolute inset-0 transition-all duration-500 border-2 border-transparent">
+<img alt="Royal Heritage" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700" data-alt="A high-fashion editorial shot of intricate golden Zardosi embroidery on deep velvet fabric. The lighting is cinematic, with golden glints reflecting off the metallic threads. The image has a dark, moody atmosphere with a slightly desaturated palette, emphasizing the luxury and historical weight of Indian royal heritage fashion. Sharp focus on textures and artisanal craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwufdbLimXVxGwyNGBDDsgFAdxfVnX8xveZmLuxiNmkPnUXHZZhJuU_0o1bgOmVdudew62IXQBZLMfaOagGw-iv92He_mgLQlAMSrafJJC4yo1nPrVkeJE6-6wQ4fMa-4JpT7CNE41abwNQELw-pEXLICr0bYK3DHQdyJSNyPNrRamigsTpSU7QCfnqqTUgWfnyhUxo09CoH1VCwQ7fCuCWWN_o2XPEQyoKT-E3socw05sQgbPDAZTFQf2PYZ-WvgxpEaeSkSoI_l_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<h3 class="font-headline-md text-white mb-1">Royal Heritage</h3>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Opulence &amp; Tradition</p>
+</div>
+<div class="check-icon absolute top-4 right-4 opacity-0 transition-opacity">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Modern Ethnic -->
+<label class="aesthetic-card relative group cursor-pointer h-80 overflow-hidden rounded-xl border border-white/10 transition-all hover:scale-[1.02]">
+<input class="hidden peer" type="checkbox"/>
+<div class="card-content absolute inset-0 transition-all duration-500 border-2 border-transparent">
+<img alt="Modern Ethnic" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700" data-alt="A minimalist fashion composition featuring a contemporary Indian silhouette with clean lines and structured drapery. The color palette consists of slate grays and muted ivories. The background is a stark, architectural space with soft diffused light. The style is cutting-edge, blending traditional motifs with avant-garde western tailoring, creating a sophisticated digital couture aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN4ORVnG0zuvmExxnH7JefcwrHHXL1yM7h3CJxtK10xvfUycBXqsNAPJqwRrBw8F8QLRwuFzj_gEIB6yum4PH00sfEB6SqGMKpiO7TM6TFjqFMa-HA_JzEo6OKM39N8J3WysPi1Ke_LrD_O6KQKxNJeq6Z0QxAEmCAMQ3jRDruL43Zne53x9qCkiYCKqlC7jxd_mV4PQTXfipKbrZ6XLnO0T4p5RY3V_ivJ-nMAqN4EN3OmAzMfXQeS5ezfAgljKPtBWg1WF3kTbXr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<h3 class="font-headline-md text-white mb-1">Modern Ethnic</h3>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Avant-Garde Fusion</p>
+</div>
+<div class="check-icon absolute top-4 right-4 opacity-0 transition-opacity">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Bollywood Glam -->
+<label class="aesthetic-card relative group cursor-pointer h-80 overflow-hidden rounded-xl border border-white/10 transition-all hover:scale-[1.02]">
+<input class="hidden peer" type="checkbox"/>
+<div class="card-content absolute inset-0 transition-all duration-500 border-2 border-transparent">
+<img alt="Bollywood Glam" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700" data-alt="A high-energy, glamorous fashion shot featuring shimmering sequins and dramatic flowing silk in vibrant yet deep jewel tones. The lighting is theatrical, mimicking the spotlight of a red carpet event. Deep shadows contrast with bright, pinpoint highlights on the reflective surfaces of the outfit. The vibe is expensive, high-octane, and unapologetically celebrity-chic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPCsIzheoLxIwrH4FtkdgoxIz7r7Pr87-fyNcafnp7GjN0dA8zZmbhsKFAKrNr4nieQFHnVimOJq7Ftgouz8XwYch3CnhkbXlKYO1RstBt-p5r1PhkDgoMv5-jgvfAVCqYD0GHE36dR1Y0ADxNP3_wJhsYFo-k3YzboxUEXXfYtfuEHrMqjukU4OADPbuXqHjkEi8SNliYlrcqrJwmBZ-mpRurp1jrCoPvAhpf3pSAxDvb30nxWRgWu_nWp6iB8niRXIbdj-OpUjcq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<h3 class="font-headline-md text-white mb-1">Bollywood Glam</h3>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Cinema &amp; Sparkle</p>
+</div>
+<div class="check-icon absolute top-4 right-4 opacity-0 transition-opacity">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Indie Boho -->
+<label class="aesthetic-card relative group cursor-pointer h-80 overflow-hidden rounded-xl border border-white/10 transition-all hover:scale-[1.02]">
+<input class="hidden peer" type="checkbox"/>
+<div class="card-content absolute inset-0 transition-all duration-500 border-2 border-transparent">
+<img alt="Indie Boho" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700" data-alt="A textured close-up of hand-loomed Indian cotton with intricate block-print patterns in indigo and terracotta. The lighting is soft and naturalistic, emphasizing the organic tactile quality of the fabric. The image captures a sense of artistic freedom and artisanal luxury, with a focus on sustainable, independent designer aesthetics within a dark, premium frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxNIEE7AFBoCeRc53iIrP6Dc_RAlMjwRa8j_-7HGgqyS-5M06l_BC-gSvDw-DbIPftd1ImsvVXdbkJIOr9xvX2LR_pYnvTL1tI5VirjWzUhExR65wx1Zl1dj3eiteTmtGXccM6d6yfd01A8hkR3h4hRUg7q7X0LjqUiNjoeJVR9gPjpg6Xi3rVI5h3HAa6Dd-KkXc0INErtf22eRaQ_wMsKVWUSEl1--bWCsp5Te3M5EyGktbayd_vCvhmsoVb-KfeidNtCrWK0F9a"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<h3 class="font-headline-md text-white mb-1">Indie Boho</h3>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Artisanal Freedom</p>
+</div>
+<div class="check-icon absolute top-4 right-4 opacity-0 transition-opacity">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+</section>
+<!-- Controls Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-md">
+<!-- Investment Range -->
+<div class="glass-card p-8 rounded-2xl">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-white">Investment Range</h3>
+<div class="bg-surface-variant px-4 py-1 rounded-full border border-white/10">
+<span class="font-mono text-on-tertiary-container font-bold" id="range-value">₹10k - ₹75k</span>
+</div>
+</div>
+<div class="relative w-full h-2 bg-surface-container-high rounded-full mb-4">
+<div class="absolute h-full bg-on-tertiary-container rounded-full" id="range-track" style="width: 35%;"></div>
+<input class="absolute inset-0 w-full h-full appearance-none bg-transparent cursor-pointer" max="200000" min="10000" oninput="updateRange(this.value)" step="5000" type="range" value="75000"/>
+</div>
+<div class="flex justify-between text-xs text-on-surface-variant uppercase tracking-tighter">
+<span>₹10,000</span>
+<span>₹2,00,000+</span>
+</div>
+</div>
+<!-- Occasion Mode Toggle -->
+<div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-white mb-2">Festive Occasion Mode</h3>
+<p class="text-sm text-on-surface-variant max-w-xs">Prioritize heavy silhouettes, wedding-ready ensembles, and high-impact accessories.</p>
+</div>
+<button class="relative inline-flex h-8 w-14 items-center rounded-full bg-surface-variant transition-colors duration-300 focus:outline-none border border-white/10" id="festive-toggle" onclick="toggleSwitch(this)">
+<span class="sr-only">Toggle Festive Mode</span>
+<span class="inline-block h-6 w-6 transform rounded-full bg-white transition-transform duration-300 translate-x-1" id="toggle-circle"></span>
+</button>
+</div>
+<!-- Thinking State for AI -->
+<div class="mt-6 flex items-center gap-3 opacity-40 transition-opacity" id="festive-status">
+<div class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></div>
+<span class="text-xs uppercase tracking-widest text-on-tertiary-container font-semibold">Festive algorithm inactive</span>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="mt-stack-lg flex justify-center">
+<button class="bg-white text-surface px-12 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                Update Style DNA
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe shadow-[0px_-4px_20px_rgba(133,86,240,0.15)] md:hidden">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Stylist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        function updateRange(val) {
+            const display = document.getElementById('range-value');
+            const track = document.getElementById('range-track');
+            const formatted = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(val);
+            
+            display.innerText = `₹10k - ${val >= 100000 ? (val/100000).toFixed(1) + 'L' : (val/1000).toFixed(0) + 'k'}`;
+            
+            // Calculate percentage for track
+            const min = 10000;
+            const max = 200000;
+            const percentage = ((val - min) / (max - min)) * 100;
+            track.style.width = percentage + '%';
+        }
+
+        function toggleSwitch(btn) {
+            const circle = document.getElementById('toggle-circle');
+            const statusDiv = document.getElementById('festive-status');
+            const statusText = statusDiv.querySelector('span');
+            const isActive = circle.classList.contains('translate-x-7');
+            
+            if (isActive) {
+                circle.classList.remove('translate-x-7');
+                circle.classList.add('translate-x-1');
+                btn.classList.remove('bg-on-tertiary-container');
+                btn.classList.add('bg-surface-variant');
+                statusDiv.classList.add('opacity-40');
+                statusText.innerText = "Festive algorithm inactive";
+            } else {
+                circle.classList.remove('translate-x-1');
+                circle.classList.add('translate-x-7');
+                btn.classList.remove('bg-surface-variant');
+                btn.classList.add('bg-on-tertiary-container');
+                statusDiv.classList.remove('opacity-40');
+                statusText.innerText = "Festive curation active";
+            }
+        }
+
+        // Initialize range track
+        updateRange(75000);
+    </script>
+</body></html>

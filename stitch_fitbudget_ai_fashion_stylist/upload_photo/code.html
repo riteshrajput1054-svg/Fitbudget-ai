@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX - Upload Photo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Sora:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes scan {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .scanner-line {
+            animation: scan 3s ease-in-out infinite;
+            background: linear-gradient(to bottom, transparent, #8556f0, transparent);
+        }
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+        .ai-glow {
+            box-shadow: 0 0 40px rgba(133, 86, 240, 0.15);
+        }
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#23005c",
+                    "surface-tint": "#c6c6c6",
+                    "tertiary-fixed": "#e9ddff",
+                    "secondary-container": "#454747",
+                    "secondary": "#c6c6c7",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#e2e2e2",
+                    "outline": "#988e90",
+                    "background": "#131313",
+                    "surface-container": "#20201f",
+                    "primary-container": "#000000",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-secondary-container": "#b4b5b5",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary-fixed-variant": "#474747",
+                    "tertiary": "#d0bcff",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "primary": "#c6c6c6",
+                    "on-tertiary": "#3c0091",
+                    "surface": "#131313",
+                    "on-surface-variant": "#cfc4c5",
+                    "on-surface": "#e5e2e1",
+                    "on-tertiary-container": "#8556f0",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "on-secondary": "#2f3131",
+                    "surface-dim": "#131313",
+                    "surface-bright": "#393939",
+                    "on-primary-container": "#757575",
+                    "inverse-primary": "#5e5e5e",
+                    "tertiary-container": "#000000",
+                    "surface-container-highest": "#353535",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "outline-variant": "#4c4546",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-primary": "#303030",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-secondary-fixed-variant": "#454747",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-variant": "#353535",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "4rem",
+                    "gutter": "1.5rem",
+                    "stack-md": "2rem",
+                    "stack-sm": "1rem",
+                    "container-margin": "2rem"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased">
+<!-- Top Navigation Suppression: Transactional Screen (Upload Journey) -->
+<!-- We follow the "Shell Visibility & Relevance" rule to prioritize focus on the upload task. -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 h-20 flex justify-between items-center px-container-margin">
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity flex items-center justify-center h-10 w-10">
+<span class="material-symbols-outlined text-on-surface">close</span>
+</button>
+</div>
+<div class="font-display-lg text-headline-md tracking-tighter text-on-surface">VOX</div>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-xl mx-auto min-h-screen flex flex-col items-center">
+<!-- Header Section -->
+<section class="text-center mb-12">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4">Haute Intelligence</h1>
+<p class="font-body-md text-on-surface-variant max-w-sm mx-auto">Upload a full-body photo to initialize your digital stylist profile. Precision is the foundation of couture.</p>
+</section>
+<!-- Upload Zone -->
+<div class="relative w-full aspect-[3/4] max-w-sm group">
+<!-- Glassmorphism Card for Upload -->
+<div class="absolute inset-0 rounded-xl overflow-hidden glass-border backdrop-blur-[30px] flex flex-col items-center justify-center p-8 transition-transform duration-500 hover:scale-[1.01] ai-glow">
+<!-- Background visual element: Subtle scan silhouette -->
+<div class="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'wght' 100;">accessibility_new</span>
+</div>
+<!-- Animated Scanner Line -->
+<div class="absolute top-0 left-0 w-full h-1/4 scanner-line pointer-events-none"></div>
+<!-- Content -->
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 shadow-2xl transition-transform group-hover:scale-110 duration-300">
+<span class="material-symbols-outlined text-black text-3xl">add_a_photo</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Select Portrait</h2>
+<p class="font-body-md text-on-surface-variant mb-8">Drag and drop or browse files</p>
+<button class="bg-white text-black px-8 py-4 rounded-full font-label-sm text-label-sm hover:opacity-90 transition-all active:scale-95">
+                        CHOOSE FILE
+                    </button>
+</div>
+</div>
+<!-- Floating Quick Capture Button -->
+<button class="absolute -bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-surface-container-high border border-white/20 px-6 py-3 rounded-full shadow-xl hover:bg-surface-bright transition-colors active:scale-95 group">
+<span class="material-symbols-outlined text-on-tertiary-container group-hover:animate-pulse">camera</span>
+<span class="font-label-sm text-label-sm text-on-surface">QUICK CAPTURE</span>
+</button>
+</div>
+<!-- Instructions / Bento Grid Style Tips -->
+<section class="w-full mt-16 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-6 rounded-xl glass-border flex flex-col gap-3">
+<div class="flex items-center gap-2 text-on-tertiary-container">
+<span class="material-symbols-outlined text-xl">light_mode</span>
+<span class="font-label-sm text-label-sm">LIGHTING</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">Stand in bright, natural light. Avoid heavy shadows or backlighting for accurate fabric rendering.</p>
+</div>
+<div class="p-6 rounded-xl glass-border flex flex-col gap-3">
+<div class="flex items-center gap-2 text-on-tertiary-container">
+<span class="material-symbols-outlined text-xl">straighten</span>
+<span class="font-label-sm text-label-sm">POSE</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">Face forward with your arms slightly away from your body. Ensure your full height is visible in frame.</p>
+</div>
+</section>
+<!-- Image Reference (Optional/Visual) -->
+<div class="mt-12 w-full max-w-sm">
+<div class="flex items-center justify-between px-2 mb-4">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Example Reference</span>
+<span class="text-[10px] text-on-tertiary-container bg-on-tertiary-fixed px-2 py-0.5 rounded">IDEAL</span>
+</div>
+<div class="w-full aspect-[16/9] rounded-lg overflow-hidden glass-border opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Fashion Editorial Model" class="w-full h-full object-cover" data-alt="A high-fashion editorial portrait of a model standing in a minimalist concrete studio. The lighting is crisp and cinematic, highlighting the sharp silhouettes and textures of a monochrome luxury outfit. The aesthetic is ultra-modern and clinical, using a palette of deep blacks and soft greys to evoke a sense of digital couture and sophisticated AI-driven curation. The mood is calm, professional, and visionary." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBADGDq3zMeFeJm0KNAK2ytB-KwdlD4MfyQY1jtcGLcILRvQZLnqDHNua4TJoDlEh-j8xeJU21sieWlhuvlpneHg0GCoMYYyzPVFcuhxtK6YvErxTEym__JM5pyq8ZrAlDqI5HUL12cERfByQwV9jSHRik4C4GGotrTNQYqWiiH0dt8dU7wHdQxORuHXK6cYOypKQLHKyNH3mUPmjeuxDOdUtvh-PXIeBheQEvFvkytv5G84z5S2oDU6eI5vuHDXrUQAiH-gNIi4ksQ"/>
+</div>
+</div>
+<!-- Continue Button (Locked until upload) -->
+<div class="mt-16 w-full max-w-sm">
+<button class="w-full py-6 border border-white/10 rounded-full font-label-sm text-label-sm text-outline cursor-not-allowed flex items-center justify-center gap-2" disabled="">
+<span>INITIALIZE PROFILE</span>
+<span class="material-symbols-outlined text-sm">lock</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Suppression: Page intent is Transactional (Upload) -->
+<script>
+        // Micro-interactions
+        const uploadBtn = document.querySelector('button[disabled]');
+        const mainUploadArea = document.querySelector('.group');
+
+        // Simple mock for interaction
+        mainUploadArea.addEventListener('click', () => {
+            console.log('Opening file browser...');
+            // In a real app, this would trigger the input[type=file]
+        });
+
+        // Add subtle mouse move effect to the upload card
+        document.addEventListener('mousemove', (e) => {
+            const card = document.querySelector('.ai-glow');
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+                const moveX = (x - rect.width / 2) / 25;
+                const moveY = (y - rect.height / 2) / 25;
+                card.style.transform = `rotateY(${moveX}deg) rotateX(${-moveY}deg)`;
+            } else {
+                card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            }
+        });
+    </script>
+</body></html>

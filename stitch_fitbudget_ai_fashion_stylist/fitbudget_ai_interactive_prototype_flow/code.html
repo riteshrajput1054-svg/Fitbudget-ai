@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>VOX - Haute Intelligence Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#000000",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e5e2e1",
+                    "surface-container-low": "#1c1b1b",
+                    "primary-container": "#000000",
+                    "primary-fixed": "#e2e2e2",
+                    "on-tertiary-fixed": "#23005c",
+                    "on-surface-variant": "#cfc4c5",
+                    "background": "#131313",
+                    "secondary": "#c6c6c7",
+                    "primary": "#c6c6c6",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-container": "#757575",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#131313",
+                    "tertiary-fixed": "#e9ddff",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-variant": "#353535",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-primary-fixed": "#1b1b1b",
+                    "inverse-primary": "#5e5e5e",
+                    "surface-container": "#20201f",
+                    "on-secondary": "#2f3131",
+                    "tertiary": "#d0bcff",
+                    "surface-tint": "#c6c6c6",
+                    "secondary-container": "#454747",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "on-tertiary-container": "#8556f0",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "outline": "#988e90",
+                    "inverse-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "on-primary": "#303030",
+                    "surface": "#131313",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-tertiary": "#3c0091",
+                    "outline-variant": "#4c4546",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-surface": "#e5e2e1",
+                    "surface-bright": "#393939",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface-container-highest": "#353535",
+                    "secondary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "2rem",
+                    "gutter": "1.5rem",
+                    "stack-sm": "1rem",
+                    "stack-md": "2rem",
+                    "stack-lg": "4rem"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "headline-md": ["Sora"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #131313; color: #e5e2e1; min-height: 100dvh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .ai-glow { box-shadow: 0 0 20px rgba(133, 86, 240, 0.2); }
+        .nav-active { color: #8556f0; text-shadow: 0 0 15px rgba(133, 86, 240, 0.3); }
+        .hairline-border { border: 1px solid rgba(255, 255, 255, 0.08); }
+        .screen-transition { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease; }
+        .slide-left-enter { transform: translateX(100%); opacity: 0; }
+        .slide-left-active { transform: translateX(0); opacity: 1; }
+        .slide-right-enter { transform: translateX(-100%); opacity: 0; }
+        .slide-right-active { transform: translateX(0); opacity: 1; }
+        .fade-scale-enter { transform: scale(0.95); opacity: 0; }
+        .fade-scale-active { transform: scale(1); opacity: 1; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tap-active:active { transform: scale(0.98); }
+        .btn-hover:hover { opacity: 0.8; transition: opacity 0.3s; }
+        
+        @keyframes scan {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(400px); opacity: 1; }
+        }
+        .scanner-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d0bcff, #8556f0, #d0bcff, transparent);
+            box-shadow: 0 0 15px #8556f0;
+            animation: scan 3s ease-in-out infinite;
+        }
+
+        .screen-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: #131313;
+            z-index: 10;
+        }
+        .screen-layer.hidden { display: none; }
+
+        /* Style Card Selectors */
+        .aesthetic-card input:checked + .card-content {
+            border-color: #e5e2e1;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .aesthetic-card input:checked + .card-content .check-icon {
+            opacity: 1;
+        }
+
+        /* Particles for processing */
+        .particle { position: absolute; background: #fff; border-radius: 50%; pointer-events: none; }
+        @keyframes particle-drift {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md pb-24 overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-[100] bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20" id="main-header">
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity hidden" id="back-btn">
+<span class="material-symbols-outlined text-primary text-2xl">arrow_back</span>
+</button>
+<h1 class="font-display-lg text-display-lg tracking-tighter text-on-surface">VOX</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary text-2xl">shopping_bag</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-white/10" id="header-avatar">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvd-CQhcgcUmnLyu-cXTjtWODKzz6z8ud6Jq_2GFqAHVpgObsJfwvfoCF_kwxxAsgH2UgxXPEijOE7J5LpxhKzZc9mfT6-Xzh4K-02fvZDrBupZq6GUWsJieZ9YfPgWn7e6BFGtIDcatbjXGYXO9LciyZ-7Q6veB1FE3naK-uk-UQi4yBVFFXbrsyZP2hOnpUZwhvz8aG7L7gkI6pkCF728PaJUssfEfgY75Sq1SpuryiD9AvOdPQzDK7VXiDJnqcFPmsvU6-1Kp-t"/>
+</div>
+</div>
+</header>
+<div class="relative min-h-screen w-full overflow-x-hidden" id="app-container">
+<!-- DASHBOARD SCREEN (SCREEN_33) -->
+<main class="screen-layer pt-24 px-container-margin space-y-stack-lg" id="screen-dashboard">
+<section class="relative">
+<div class="glass-card rounded-xl p-6 overflow-hidden relative ai-glow">
+<div class="relative z-10 space-y-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest">AI STYLIST ACTIVE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Namaste, find your festive vibe.</h2>
+<p class="font-body-md text-on-surface-variant max-w-[80%]">Curating the finest festive couture for the modern Indian wardrobe.</p>
+</div>
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-on-tertiary-container/10 blur-[60px] rounded-full"></div>
+</div>
+</section>
+<section class="grid grid-cols-2 gap-4">
+<div class="glass-card rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group cursor-pointer tap-active">
+<div class="z-10">
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-widest">Partner</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">Myntra Luxe</h3>
+</div>
+<span class="material-symbols-outlined self-end text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group cursor-pointer tap-active">
+<div class="z-10">
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-widest">Partner</span>
+<h3 class="font-headline-md text-[18px] text-on-surface">Ajio Gold</h3>
+</div>
+<span class="material-symbols-outlined self-end text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</section>
+<section class="space-y-stack-sm">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-surface">Collections</h3>
+<span class="font-label-sm text-label-sm text-outline border-b border-outline">VIEW ALL</span>
+</div>
+<div class="min-w-full group cursor-pointer tap-active" onclick="navigateTo('matrix')">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img alt="Festive Couture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMjgHU1DLjT5Wmp-gkhZCp_AsTAabeHuAd8auwV1sDw0slA9TjL7vOMMn2tMwrCQbykyUTjU1x4wm3IDHWa4cGYJd4s6BzPGmgbhLvKrmROyUb1q8jqhnfcheG6FfiISlz0fKGVclftB5L5UlW5CvnHno6dLF2sWxrBWYSb8uHi9AIKN0lJ2EVKjfYhrI_dea53Lv7qJyxTy0MXgw84YBTcvXItIoM-M9pvOPx7YWva3qu3L7UGjz2y5od8ZrDfahsqUj4Su65siq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h4 class="font-headline-md text-[24px] text-white">Festive Couture</h4>
+<p class="font-label-sm text-[12px] text-white/60 uppercase">Handcrafted Heritage</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- STYLE MATRIX SCREEN (SCREEN_3) -->
+<main class="screen-layer hidden pt-24 px-container-margin space-y-stack-lg" id="screen-matrix">
+<section>
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-2">CURATING YOUR IDENTITY</p>
+<h2 class="font-headline-md text-on-surface mb-stack-sm">Tailor Your Aesthetic</h2>
+<p class="text-on-surface-variant text-sm">Define your sartorial footprint with AI.</p>
+</section>
+<section class="grid grid-cols-1 gap-gutter">
+<label class="aesthetic-card relative group cursor-pointer h-64 overflow-hidden rounded-xl border border-white/10 transition-all tap-active" onclick="navigateTo('budget')">
+<input class="hidden" name="aesthetic" type="radio"/>
+<div class="card-content absolute inset-0 transition-all border-2 border-transparent">
+<img class="w-full h-full object-cover opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwufdbLimXVxGwyNGBDDsgFAdxfVnX8xveZmLuxiNmkPnUXHZZhJuU_0o1bgOmVdudew62IXQBZLMfaOagGw-iv92He_mgLQlAMSrafJJC4yo1nPrVkeJE6-6wQ4fMa-4JpT7CNE41abwNQELw-pEXLICr0bYK3DHQdyJSNyPNrRamigsTpSU7QCfnqqTUgWfnyhUxo09CoH1VCwQ7fCuCWWN_o2XPEQyoKT-E3socw05sQgbPDAZTFQf2PYZ-WvgxpEaeSkSoI_l_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<p class="font-headline-md text-white text-lg">Royal Heritage</p>
+</div>
+</div>
+</label>
+<label class="aesthetic-card relative group cursor-pointer h-64 overflow-hidden rounded-xl border border-white/10 transition-all tap-active" onclick="navigateTo('budget')">
+<input class="hidden" name="aesthetic" type="radio"/>
+<div class="card-content absolute inset-0 transition-all border-2 border-transparent">
+<img class="w-full h-full object-cover opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN4ORVnG0zuvmExxnH7JefcwrHHXL1yM7h3CJxtK10xvfUycBXqsNAPJqwRrBw8F8QLRwuFzj_gEIB6yum4PH00sfEB6SqGMKpiO7TM6TFjqFMa-HA_JzEo6OKM39N8J3WysPi1Ke_LrD_O6KQKxNJeq6Z0QxAEmCAMQ3jRDruL43Zne53x9qCkiYCKqlC7jxd_mV4PQTXfipKbrZ6XLnO0T4p5RY3V_ivJ-nMAqN4EN3OmAzMfXQeS5ezfAgljKPtBWg1WF3kTbXr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<p class="font-headline-md text-white text-lg">Modern Ethnic</p>
+</div>
+</div>
+</label>
+</section>
+</main>
+<!-- CURATION ENGINE / BUDGET (SCREEN_22) -->
+<main class="screen-layer hidden pt-24 px-container-margin space-y-stack-lg" id="screen-budget">
+<h2 class="font-headline-md text-on-surface">Curation Engine</h2>
+<div class="glass-card rounded-xl p-8">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-2 block">Monthly Allocation</span>
+<h3 class="font-display-lg-mobile text-white" id="budget-value">₹50,000</h3>
+<input class="w-full mt-8 cursor-pointer accent-white" id="budget-slider" max="100000" min="1000" step="500" type="range" value="50000"/>
+<div class="mt-8">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-4 block">Quick Presets</span>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="hairline-border px-4 py-2 rounded-full font-label-sm text-[10px] text-outline hover:bg-white/10 active:bg-white/20 transition-all" onclick="setBudget(999)">₹999</button>
+<button class="hairline-border px-4 py-2 rounded-full font-label-sm text-[10px] text-outline hover:bg-white/10 active:bg-white/20 transition-all" onclick="setBudget(1999)">₹1,999</button>
+<button class="hairline-border px-4 py-2 rounded-full font-label-sm text-[10px] text-outline hover:bg-white/10 active:bg-white/20 transition-all" onclick="setBudget(2999)">₹2,999</button>
+<button class="hairline-border px-4 py-2 rounded-full font-label-sm text-[10px] text-outline hover:bg-white/10 active:bg-white/20 transition-all" onclick="setBudget(9999)">₹9,999</button>
+</div>
+</div>
+</div>
+<button class="w-full bg-white text-black py-5 rounded-full font-label-sm text-label-sm uppercase tracking-widest ai-glow transition-all active:scale-95" onclick="navigateTo('upload')">
+                Continue to Analysis
+            </button>
+</main>
+<!-- UPLOAD PHOTO SCREEN (SCREEN_30) -->
+<main class="screen-layer hidden pt-24 px-container-margin space-y-stack-lg" id="screen-upload">
+<div class="text-center">
+<h1 class="font-display-lg-mobile text-on-surface mb-2">Haute Intelligence</h1>
+<p class="font-body-md text-on-surface-variant">Upload a full-body photo to initialize your profile.</p>
+</div>
+<div class="relative w-full aspect-[3/4] max-w-sm mx-auto glass-card rounded-xl border border-white/10 flex flex-col items-center justify-center p-8 ai-glow cursor-pointer tap-active" id="upload-trigger">
+<span class="material-symbols-outlined text-[64px] mb-4">add_a_photo</span>
+<h2 class="font-headline-md">Select Portrait</h2>
+<div class="absolute inset-0 scanner-line pointer-events-none opacity-20"></div>
+</div>
+<button class="w-full py-6 mt-8 rounded-full font-label-sm text-label-sm uppercase tracking-widest border border-white/10 text-outline opacity-50 cursor-not-allowed transition-all" disabled="" id="init-btn" onclick="navigateTo('processing')">
+                Initialize Profile
+            </button>
+</main>
+<!-- AI PROCESSING SCREEN (SCREEN_20) -->
+<main class="screen-layer hidden pt-24 px-container-margin flex flex-col items-center justify-center" id="screen-processing">
+<div class="relative w-64 aspect-[1/2] rounded-[40px] glass-card overflow-hidden ai-glow mb-12" id="particle-container">
+<img class="h-full w-full object-cover grayscale contrast-125 opacity-30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbvLcDmCvh9K2dBtUiqd2PYR4MFI1w1mY3jfBl1M4fcQo4fdjkucmNXWP56oJTS8y_QkPVr2dbl4bmtrYTfURQereLxQWCBL0AiCA04TITteCUDpkThpd6s2tFsAd68R7JCdmIrPirh3zM7cSRhItdmSQRCMl9xxjZ3ai_zEdnLSl6qamv8lXxF2aM7uBHY1pFrZVElpvHl7KGW5NLwyW4YIc2yYY5d6fH6w849H2TiBrNRdfuLzGa7MWhZnaSkoGoftUWoYP1qz1q"/>
+<div class="scanner-line absolute top-0 left-0 w-full z-10"></div>
+<!-- Analysis Points Mock -->
+<div class="absolute top-[20%] left-[30%] h-2 w-2 rounded-full bg-tertiary shadow-[0_0_12px_#d0bcff] z-20"></div>
+<div class="absolute top-[45%] right-[25%] h-2 w-2 rounded-full bg-tertiary shadow-[0_0_12px_#d0bcff] z-20"></div>
+<div class="absolute bottom-[30%] left-[40%] h-2 w-2 rounded-full bg-tertiary shadow-[0_0_12px_#d0bcff] z-20"></div>
+</div>
+<div class="text-center space-y-4">
+<h2 class="font-headline-md text-on-tertiary-container animate-pulse" id="proc-status">Analyzing silhouette...</h2>
+<p class="font-label-sm text-outline uppercase tracking-widest">Architecting Digital Couture</p>
+</div>
+</main>
+<!-- AI CURATION RESULT (SCREEN_9) -->
+<main class="screen-layer hidden pt-24 pb-32 px-4 space-y-stack-lg" id="screen-result">
+<section class="relative aspect-[3/4] rounded-xl overflow-hidden glass-card ai-glow">
+<img alt="Sherwani" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhWeuXSNHQqldEY94smhur7ROpZqYydoqjDoUZmFD649_8EqsMc0vUn5WAfhBq20E1XfvQ8J0YY3CiZCTeKNNmrJXYKyHbpQ1j-ebyTfk9hCSqgSArmwM5VdYy1xMGPBl7vnCwYSIo9ewOcQTmTpaPK-EpQECqKMm40eT-lMNWi1b7AQSsN6vSKO22w-7gQBoc6a43d52vmtDWTu55R7MG1roQH6qd7ekBZTWPAMgwBvLU7DxlfdpnqNEiKZib1Vd6jT4txkLqY3Od"/>
+<div class="absolute top-6 left-6 px-4 py-2 glass-card rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm">auto_awesome</span>
+<span class="font-label-sm text-on-tertiary-container uppercase">AI Virtual Try-On Active</span>
+</div>
+<div class="absolute bottom-6 left-6 right-6">
+<h2 class="font-headline-md text-white">Midnight 'Vastra' Sherwani</h2>
+<p class="text-on-surface-variant">By Sabyasachi Luxe</p>
+</div>
+</section>
+<section class="glass-card p-6 rounded-xl space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-sm text-outline uppercase mb-1">Total Look Value</p>
+<p class="text-3xl font-display-lg text-white">₹1,84,500</p>
+</div>
+</div>
+<button class="w-full bg-white text-black py-4 rounded-lg font-label-sm uppercase tracking-widest btn-hover transition-all flex items-center justify-center gap-2">
+                    Shop the Look <span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</section>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-[100] rounded-t-xl bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe shadow-[0px_-4px_20px_rgba(133,86,240,0.15)]">
+<button class="flex flex-col items-center justify-center nav-active" id="nav-home" onclick="navigateTo('dashboard')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" id="nav-stylist" onclick="navigateTo('matrix')">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">Stylist</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" id="nav-saved">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" id="nav-profile">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        const screens = ['dashboard', 'matrix', 'budget', 'upload', 'processing', 'result'];
+        let currentScreen = 'dashboard';
+        const navStack = ['dashboard'];
+
+        function navigateTo(screenId) {
+            if (screenId === currentScreen) return;
+
+            const prevLayer = document.getElementById(`screen-${currentScreen}`);
+            const nextLayer = document.getElementById(`screen-${screenId}`);
+
+            // Transition Logic
+            nextLayer.classList.remove('hidden');
+            nextLayer.classList.add('slide-left-enter');
+            
+            setTimeout(() => {
+                nextLayer.classList.add('slide-left-active');
+                nextLayer.classList.remove('slide-left-enter');
+                if (prevLayer) prevLayer.classList.add('hidden');
+            }, 50);
+
+            currentScreen = screenId;
+            if (navStack[navStack.length - 1] !== screenId) navStack.push(screenId);
+            
+            updateUIState();
+
+            // Screen Specific Logic
+            if (screenId === 'processing') {
+                startProcessing();
+            }
+        }
+
+        function updateUIState() {
+            // Update Navigation
+            const navMap = {
+                'dashboard': 'nav-home',
+                'matrix': 'nav-stylist',
+                'budget': 'nav-stylist',
+                'upload': 'nav-stylist',
+                'processing': 'nav-stylist',
+                'result': 'nav-stylist'
+            };
+
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('nav-active', 'scale-105');
+                btn.classList.add('text-outline');
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+            });
+
+            const activeNavId = navMap[currentScreen];
+            if (activeNavId) {
+                const activeBtn = document.getElementById(activeNavId);
+                activeBtn.classList.add('nav-active', 'scale-105');
+                activeBtn.classList.remove('text-outline');
+                const icon = activeBtn.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            }
+
+            // Update Header
+            const backBtn = document.getElementById('back-btn');
+            const avatar = document.getElementById('header-avatar');
+            if (currentScreen === 'dashboard') {
+                backBtn.classList.add('hidden');
+                avatar.classList.remove('hidden');
+            } else {
+                backBtn.classList.remove('hidden');
+                avatar.classList.add('hidden');
+                backBtn.onclick = goBack;
+            }
+        }
+
+        function goBack() {
+            if (navStack.length <= 1) return;
+            navStack.pop();
+            const prev = navStack[navStack.length - 1];
+            
+            const currLayer = document.getElementById(`screen-${currentScreen}`);
+            const nextLayer = document.getElementById(`screen-${prev}`);
+
+            nextLayer.classList.remove('hidden');
+            currLayer.classList.add('hidden');
+            
+            currentScreen = prev;
+            updateUIState();
+        }
+
+        function setBudget(val) {
+            const slider = document.getElementById('budget-slider');
+            slider.value = val;
+            updateBudgetText(val);
+        }
+
+        function updateBudgetText(val) {
+            document.getElementById('budget-value').textContent = `₹${parseInt(val).toLocaleString('en-IN')}`;
+        }
+
+        document.getElementById('budget-slider').addEventListener('input', (e) => {
+            updateBudgetText(e.target.value);
+        });
+
+        // Mock Upload
+        document.getElementById('upload-trigger').onclick = function() {
+            this.classList.add('bg-white/10');
+            const btn = document.getElementById('init-btn');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed', 'text-outline');
+            btn.classList.add('bg-white', 'text-black');
+        };
+
+        function startProcessing() {
+            const statusEl = document.getElementById('proc-status');
+            const phases = [
+                'Analyzing silhouette...',
+                'Mapping proportions...',
+                'Architecting style DNA...',
+                'Curating wardrobe...'
+            ];
+            let i = 0;
+            const timer = setInterval(() => {
+                i++;
+                if (i < phases.length) {
+                    statusEl.innerText = phases[i];
+                } else {
+                    clearInterval(timer);
+                    navigateTo('result');
+                }
+            }, 800);
+        }
+
+        // Particle System
+        function createParticles() {
+            const container = document.getElementById('particle-container');
+            if (!container) return;
+            setInterval(() => {
+                if (currentScreen !== 'processing') return;
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 3 + 1;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animation = `particle-drift ${Math.random() * 2 + 1}s linear forwards`;
+                container.appendChild(p);
+                setTimeout(() => p.remove(), 2000);
+            }, 100);
+        }
+
+        createParticles();
+    </script>
+</body></html>

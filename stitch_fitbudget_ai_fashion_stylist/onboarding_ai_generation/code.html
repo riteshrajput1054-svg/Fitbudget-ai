@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitBudget AI - Couture Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#5e5e5e",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-primary": "#303030",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-tertiary-fixed": "#23005c",
+                    "on-surface-variant": "#cfc4c5",
+                    "primary-container": "#000000",
+                    "on-secondary-container": "#b4b5b5",
+                    "surface-container-highest": "#353535",
+                    "surface-bright": "#393939",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-secondary": "#2f3131",
+                    "secondary-container": "#454747",
+                    "on-error": "#690005",
+                    "secondary": "#c6c6c7",
+                    "on-primary-fixed-variant": "#474747",
+                    "surface-tint": "#c6c6c6",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#131313",
+                    "surface-container": "#20201f",
+                    "on-tertiary-container": "#8556f0",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-primary-container": "#757575",
+                    "primary": "#c6c6c6",
+                    "surface-variant": "#353535",
+                    "inverse-on-surface": "#313030",
+                    "surface": "#131313",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-tertiary": "#3c0091",
+                    "surface-container-low": "#1c1b1b",
+                    "on-error-container": "#ffdad6",
+                    "background": "#131313",
+                    "tertiary-container": "#000000",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed": "#e2e2e2",
+                    "on-surface": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "outline-variant": "#4c4546",
+                    "outline": "#988e90",
+                    "tertiary": "#d0bcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "1rem",
+                    "gutter": "1.5rem",
+                    "container-margin": "2rem",
+                    "stack-md": "2rem",
+                    "stack-lg": "4rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            overflow: hidden;
+        }
+        .glass-panel {
+            background: rgba(28, 27, 27, 0.4);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8556f0, transparent);
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: scan 4s linear infinite;
+            z-index: 10;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .ai-glow {
+            box-shadow: 0 0 40px 10px rgba(133, 86, 240, 0.15);
+        }
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md flex flex-col min-h-screen">
+<!-- Top Navigation Bar (Skip Action) -->
+<header class="fixed top-0 w-full z-50 flex justify-end items-center h-20 px-container-margin">
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase tracking-widest">
+            Skip
+        </button>
+</header>
+<!-- Main Immersive Background & Image -->
+<main class="relative flex-grow flex flex-col justify-end">
+<div class="absolute inset-0 z-0">
+<!-- Scan line effect -->
+<div class="scan-line"></div>
+<!-- Hero Image Layer -->
+<img alt="Digital Couture Visual" class="w-full h-full object-cover grayscale brightness-75" data-alt="A high-fashion editorial model standing in a futuristic void, wearing an architectural avant-garde outfit. The scene is illuminated by striking violet and cyan neon accents that form digital scan lines and holographic wireframes around her silhouette. The lighting is high-contrast, deep blacks and sharp highlights, evoking a premium digital couture aesthetic. A faint ethereal glow pulses from the fabric, blending artificial intelligence visualization with ultra-luxury aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsf8HxT00Xsjv8I6-4FyZHbgFQCwqjrQlvLqSvNa5drAjtOWYKvZ8bvKvEWuktblaweJHsQVsrMX2xWHwl6vyAzLBrot2eGK10NfvD578sYr8GVQvQp2ggwa7OEmaYfFl4NR75jrmLnZsNceK65VFtX1MFU84FrT4KyoDiDQeH0VvjQujtp2NXk2HClQEO_6-mCyHW-xraWDxw3L6glB2NMI5OdlRL66IVc9WStUrk2VeB52EsfpfZIs8JGWKN2cIZtBgImamM6xlc"/>
+<!-- Gradient Overlay for readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+</div>
+<!-- Glass Content Card -->
+<div class="relative z-20 px-container-margin pb-stack-lg flex flex-col items-center">
+<div class="glass-panel w-full max-w-xl rounded-3xl p-8 ai-glow floating">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-8 h-[1px] bg-on-tertiary-container"></span>
+<span class="text-on-tertiary-container font-label-sm text-label-sm uppercase tracking-widest">Neural Styling</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-6 tracking-tighter">
+                    Couture Intelligence
+                </h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg mb-8 leading-relaxed">
+                    Our neural styling engine crafts bespoke digital looks tailored specifically to your digital silhouette, blending high-end aesthetic with algorithmic precision.
+                </p>
+<!-- Bottom Interaction Area -->
+<div class="flex flex-col gap-8">
+<!-- Pagination Dots -->
+<div class="flex gap-3 justify-start">
+<div class="h-1.5 w-10 bg-on-tertiary-container rounded-full shadow-[0_0_10px_rgba(133,86,240,0.5)]"></div>
+<div class="h-1.5 w-1.5 bg-outline-variant rounded-full"></div>
+<div class="h-1.5 w-1.5 bg-outline-variant rounded-full"></div>
+<div class="h-1.5 w-1.5 bg-outline-variant rounded-full"></div>
+</div>
+<!-- Next Button -->
+<button class="group relative flex items-center justify-between w-full bg-on-surface text-surface py-5 px-8 rounded-full font-label-sm text-label-sm uppercase tracking-[0.2em] transition-all hover:scale-[1.02] active:scale-95">
+<span>Initiate Engine</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Space for Safe Area -->
+<footer class="h-12 bg-black"></footer>
+<script>
+        // Subtle Mouse Interaction for Glass Panel
+        const glassPanel = document.querySelector('.glass-panel');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+            glassPanel.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg) translateY(${Math.sin(Date.now()/1000)*5}px)`;
+        });
+
+        // Re-enable animation float after mouse interaction
+        document.addEventListener('mouseleave', () => {
+            glassPanel.style.transform = 'translateY(0)';
+        });
+    </script>
+</body></html>

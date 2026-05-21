@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(28, 27, 27, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.3);
+        }
+        .hairline-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(#131313, #131313), linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes pulse-violet {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .animate-ai-pulse {
+            animation: pulse-violet 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal-item {
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        .reveal-1 { animation-delay: 0.1s; }
+        .reveal-2 { animation-delay: 0.2s; }
+        .reveal-3 { animation-delay: 0.3s; }
+        .reveal-4 { animation-delay: 0.4s; }
+        .reveal-5 { animation-delay: 0.5s; }
+
+        @keyframes toastSlide {
+            from { transform: translateY(100%) translateX(-50%); opacity: 0; }
+            to { transform: translateY(0) translateX(-50%); opacity: 1; }
+        }
+        .toast-animate {
+            animation: toastSlide 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            animation-delay: 1.5s;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#690005",
+                      "tertiary-container": "#000000",
+                      "surface-container": "#20201f",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "on-secondary-container": "#b4b5b5",
+                      "on-secondary-fixed-variant": "#454747",
+                      "on-primary-container": "#757575",
+                      "on-primary-fixed-variant": "#474747",
+                      "outline": "#988e90",
+                      "on-tertiary-container": "#8556f0",
+                      "on-primary": "#303030",
+                      "surface-variant": "#353535",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary": "#3c0091",
+                      "error-container": "#93000a",
+                      "surface-bright": "#393939",
+                      "tertiary": "#d0bcff",
+                      "surface-dim": "#131313",
+                      "surface-container-highest": "#353535",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "inverse-surface": "#e5e2e1",
+                      "primary": "#c6c6c6",
+                      "inverse-primary": "#5e5e5e",
+                      "on-surface": "#e5e2e1",
+                      "secondary-container": "#454747",
+                      "on-primary-fixed": "#1b1b1b",
+                      "background": "#131313",
+                      "secondary": "#c6c6c7",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#e9ddff",
+                      "primary-container": "#000000",
+                      "surface-tint": "#c6c6c6",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-background": "#e5e2e1",
+                      "surface-container-high": "#2a2a2a",
+                      "surface": "#131313",
+                      "on-secondary": "#2f3131",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary-fixed": "#e2e2e2",
+                      "primary-fixed": "#e2e2e2",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "on-surface-variant": "#cfc4c5",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "outline-variant": "#4c4546"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "2rem",
+                      "gutter": "1.5rem",
+                      "stack-sm": "1rem",
+                      "container-margin": "2rem",
+                      "stack-lg": "4rem"
+              },
+              "fontFamily": {
+                      "headline-md": ["Sora"],
+                      "display-lg-mobile": ["Sora"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Sora"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background overflow-x-hidden pb-24">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white/10 bg-surface-container">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5-sFLIBHCd4qdpIzBbjuAmvPfRF1kOa1noPV2FHh9A1XghB38OmEkZjQOgDWtkARyhARDTnwz2WFznaE6RlGPoEh6f2jSRnfTuRNC_yp-nZL5Qnt6wU1sGNuidAeBolCFZkpTWyumyPyDlAl_LJKYm4nj6m1FXvl25pzNyWGJGWoSy-k_Uj3PUZ4Df9tZYkkmLfVXiNkfGMY3mEKsdtFuy3gKjMyKnLs1cavBjitM4OVCBKOumMpZIrnLml0f7ec8r71DIXaAV7sh"/>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-on-surface">VOX</h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface hover:opacity-80 transition-opacity" data-icon="shopping_bag">shopping_bag</button>
+</div>
+</header>
+<!-- Hero Section: Virtual Try-On -->
+<main class="pt-20">
+<section class="relative w-full aspect-[3/4] md:aspect-video overflow-hidden reveal-item">
+<!-- Result/Try-On Image -->
+<img alt="Main Look" class="w-full h-full object-cover transition-opacity duration-500" id="tryOnImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjRt446ShZM4-zyP_KvRjTi6uf3HIiGbMmrghaqGwTtXdZQtzxu7bNoPj0ku4KyHK6NgrIhXf6wprMh5XMOz-KbgoqxBIu965KvJhKvWIGo0zEFMOiZkfe4nrIl1dkfMxpuDgjjim44rNOa1C_4gQhjXGykTmDXd6z8XkMnM6CUSnMz1x6k61wesPvt4oNt2phNT61SLnj5PgD8OuFfF6YEOW7qxqJqNk4ymZhjPufj2saeDe2tRem1_3qZyBpIblrSh9dAUH1IOzp"/>
+<!-- Original User Image (Placeholder Model) -->
+<img alt="Original Upload" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 grayscale-[0.5]" id="originalImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5-sFLIBHCd4qdpIzBbjuAmvPfRF1kOa1noPV2FHh9A1XghB38OmEkZjQOgDWtkARyhARDTnwz2WFznaE6RlGPoEh6f2jSRnfTuRNC_yp-nZL5Qnt6wU1sGNuidAeBolCFZkpTWyumyPyDlAl_LJKYm4nj6m1FXvl25pzNyWGJGWoSy-k_Uj3PUZ4Df9tZYkkmLfVXiNkfGMY3mEKsdtFuy3gKjMyKnLs1cavBjitM4OVCBKOumMpZIrnLml0f7ec8r71DIXaAV7sh"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<!-- Match Score Indicator -->
+<div class="absolute top-6 right-6 px-4 py-2 glass-card rounded-full flex items-center gap-2 ai-glow border-on-tertiary-container/30 transition-all duration-500" id="matchScore">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]" data-weight="fill">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container uppercase">Match Score: 98%</span>
+</div>
+<!-- Virtual Try-On Toggle Overlay -->
+<div class="absolute bottom-10 left-container-margin right-container-margin flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Active Curation</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Midnight Avant-Garde</h2>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="font-label-sm text-label-sm text-on-surface/60">Virtual Try-On</span>
+<button class="w-14 h-7 bg-on-tertiary-container/80 rounded-full relative p-1 transition-all duration-300 border border-on-tertiary-container/50" id="tryOnToggle" onclick="toggleTryOn(this)">
+<div class="dot absolute left-1 top-1 w-5 h-5 bg-white rounded-full transition-transform duration-300 translate-x-7"></div>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Cards Bento-ish Grid -->
+<section class="px-container-margin -mt-4 relative z-10 space-y-stack-md">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1: Jacket -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-transform duration-300 hover:scale-[1.02] reveal-item reveal-1">
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container">
+<img alt="Luxury Jacket" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7FYCzdJOi3LKF7LnLGj5eWoq78pOM8KNyxA9Tt1AaU5B_Ixiznvik5CflXhSkjG4n_wegFnHA8P22ni-4PgOt9utcdlpKZz1U6v48dZi3KVbFM28Y8J1gPCetM2VXeg9TBYHzBHm5tvBCaY_yVz9Ne7LjjzKTj72dmB8_37GTCD9J7nNo3dIEWtaaOgFyWHwXSIbmdREmbc6iVT3qS8_DCDOsf7D8JIpA2QMlbGsrYQZsaGReFQfLfxsVzeV0Pqg9ZMWkfqD-Attb"/>
+</div>
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-outline uppercase">Saint Laurent</p>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-[18px] text-on-surface leading-tight">Wool Peak-Lapel Jacket</h3>
+<span class="font-headline-md text-[18px] text-on-surface">₹12,499</span>
+</div>
+</div>
+<button class="w-full py-3 bg-white text-black font-label-sm text-label-sm uppercase tracking-widest hover:opacity-90 transition-opacity">Add to Bag</button>
+</div>
+<!-- Card 2: Trousers -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-transform duration-300 hover:scale-[1.02] reveal-item reveal-2">
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container">
+<img alt="Tailored Trousers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiw0Mra7esLalx88toz1ZsikXfuyAg23cZELQMbHzDAoXmv0fA2L8wK8uSxoD0ovdl_phO7IbucCYjZYGCMs_7wVFvBEu0BoLfzmGWHjO-yifZKQyuMlTuxNS7E9UYcxjt_EwMaj6eITohHOsI7-wYHmyFVqlN-lkZTRcpGArSQBggcDF2yzWNY7qfVqszHBXPVLXa_qi3izTMq5I9iWugrjCGHJKdH2lqMnE43ENKKSe8RMQk9I4sL2YV4MRwd7VEdHaecxJNV7E3"/>
+</div>
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-outline uppercase">Prada</p>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-[18px] text-on-surface leading-tight">Nylon Tailored Trousers</h3>
+<span class="font-headline-md text-[18px] text-on-surface">₹8,999</span>
+</div>
+</div>
+<button class="w-full py-3 hairline-border text-on-surface font-label-sm text-label-sm uppercase tracking-widest hover:opacity-70 transition-opacity">View Details</button>
+</div>
+<!-- Card 3: Boots -->
+<div class="glass-card rounded-xl p-6 flex flex-col gap-4 transition-transform duration-300 hover:scale-[1.02] reveal-item reveal-3">
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container relative">
+<div class="absolute top-2 left-2 px-2 py-1 bg-on-tertiary-container text-white text-[10px] font-bold uppercase rounded">Top Match</div>
+<img alt="Designer Boots" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9xQClqS1sVrcCyCyazOZUnDqhqOu3-9lgwmopLFPXXUorwQGwfstFBPKTvjmstGCVMq0zlBylkX8_88ADvKXlyNpfpgdM3mQzRWD1GvF8K0LEHeEHbdSjJvSAJPA_X4Zh1zIqY6FUh73-Fe1zE-MybfaIPwAc9mw2K85xtHpesMXB86YKBHWIyuIHN6yMUdyctpdLvNyDYGJuvZx5sc4ZiV5yH3EOIv6LfyXwnJhILIIi2_HCRBgCjI2B-PiBnH7WJ9ZGcMtvdMSU"/>
+</div>
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-outline uppercase">Balenciaga</p>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-[18px] text-on-surface leading-tight">Strike Boot in Black</h3>
+<span class="font-headline-md text-[18px] text-on-surface">₹14,299</span>
+</div>
+</div>
+<button class="w-full py-3 hairline-border text-on-surface font-label-sm text-label-sm uppercase tracking-widest hover:opacity-70 transition-opacity">View Details</button>
+</div>
+</div>
+<!-- AI Stylist Suggestion Bubble (Initially visible, part of scroll) -->
+<div class="w-full p-8 rounded-2xl glass-card border-on-tertiary-container/20 flex flex-col md:flex-row items-center gap-6 ai-glow relative overflow-hidden reveal-item reveal-4">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[100px] text-on-tertiary-container" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-on-tertiary-container to-[#00ffff] flex items-center justify-center shrink-0 animate-ai-pulse">
+<span class="material-symbols-outlined text-white text-[32px]" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2">Stylist Insight</h4>
+<p class="font-body-md text-body-md text-outline">"This silhouette leverages your budget while maintaining a high-fashion profile. The Saint Laurent jacket is currently 15% below market average in your size. Shall I proceed with the reservation?"</p>
+</div>
+<button class="px-8 py-4 bg-white text-black font-label-sm text-label-sm uppercase tracking-widest hover:scale-105 transition-transform shrink-0">Confirm All (₹35,797)</button>
+</div>
+</section>
+<!-- Extra Spacing -->
+<div class="h-32"></div>
+</main>
+<!-- Stylist Insight Toast -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-[90%] max-w-md glass-card p-4 rounded-xl border-on-tertiary-container/30 ai-glow z-[60] flex items-center gap-4 opacity-0 pointer-events-none toast-animate" id="insightToast">
+<div class="w-10 h-10 rounded-full bg-on-tertiary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface/90 flex-1">This silhouette leverages your budget while maintaining a high-fashion profile.</p>
+<button class="material-symbols-outlined text-outline text-[18px]" onclick="this.parentElement.remove()">close</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-low/60 backdrop-blur-[30px] border-t border-white/10 shadow-[0px_-4px_20px_rgba(133,86,240,0.15)] flex justify-around items-center h-20 px-4 pb-safe">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors scale-105 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container shadow-[0_0_15px_rgba(133,86,240,0.3)] scale-105 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Stylist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors scale-105 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors scale-105 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+    function toggleTryOn(btn) {
+        const dot = btn.querySelector('.dot');
+        const tryOnImg = document.getElementById('tryOnImg');
+        const originalImg = document.getElementById('originalImg');
+        const matchScore = document.getElementById('matchScore');
+
+        if (dot.classList.contains('translate-x-7')) {
+            // Turning OFF
+            dot.classList.remove('translate-x-7');
+            dot.classList.add('translate-x-0');
+            btn.classList.remove('bg-on-tertiary-container/80');
+            btn.classList.add('bg-white/10');
+            
+            tryOnImg.style.opacity = '0';
+            originalImg.style.opacity = '1';
+            matchScore.style.opacity = '0';
+            matchScore.style.transform = 'translateY(-10px)';
+        } else {
+            // Turning ON
+            dot.classList.remove('translate-x-0');
+            dot.classList.add('translate-x-7');
+            btn.classList.add('bg-on-tertiary-container/80');
+            btn.classList.remove('bg-white/10');
+            
+            tryOnImg.style.opacity = '1';
+            originalImg.style.opacity = '0';
+            matchScore.style.opacity = '1';
+            matchScore.style.transform = 'translateY(0)';
+        }
+    }
+</script>
+</body></html>

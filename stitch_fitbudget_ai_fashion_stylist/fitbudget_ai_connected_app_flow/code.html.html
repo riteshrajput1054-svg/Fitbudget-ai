@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX - Digital Couture Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-fixed": "#1b1b1b",
+                    "background": "#131313",
+                    "on-tertiary": "#3c0091",
+                    "primary-container": "#000000",
+                    "surface": "#131313",
+                    "primary": "#c6c6c6",
+                    "surface-container-high": "#2a2a2a",
+                    "on-background": "#e5e2e1",
+                    "surface-variant": "#353535",
+                    "outline": "#988e90",
+                    "on-tertiary-fixed": "#23005c",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-surface-variant": "#cfc4c5",
+                    "surface-container-highest": "#353535",
+                    "surface-tint": "#c6c6c6",
+                    "secondary-container": "#454747",
+                    "tertiary": "#d0bcff",
+                    "on-primary-container": "#757575",
+                    "on-primary-fixed-variant": "#474747",
+                    "outline-variant": "#4c4546",
+                    "inverse-primary": "#5e5e5e",
+                    "on-tertiary-container": "#8556f0",
+                    "surface-dim": "#131313",
+                    "on-secondary": "#2f3131",
+                    "on-surface": "#e5e2e1",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "secondary": "#c6c6c7",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-primary": "#303030",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-bright": "#393939",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface-container": "#20201f",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-secondary-fixed-variant": "#454747",
+                    "tertiary-container": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1.5rem",
+                    "container-margin": "2rem",
+                    "stack-md": "2rem",
+                    "stack-sm": "1rem",
+                    "stack-lg": "4rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "display-lg-mobile": ["Sora"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #131313; color: #e5e2e1; min-height: 100dvh; overflow-x: hidden; }
+        .glass-card {
+            background: rgba(42, 42, 42, 0.4);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px rgba(133, 86, 240, 0.2);
+        }
+        .nav-active {
+            color: #A855F7;
+            text-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+        }
+        .hairline-border {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .screen-transition {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+        }
+        .slide-left-enter { transform: translateX(100%); opacity: 0; }
+        .slide-left-active { transform: translateX(0); opacity: 1; }
+        .slide-right-enter { transform: translateX(-100%); opacity: 0; }
+        .slide-right-active { transform: translateX(0); opacity: 1; }
+        .fade-scale-enter { transform: scale(0.95); opacity: 0; }
+        .fade-scale-active { transform: scale(1); opacity: 1; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tap-active:active { transform: scale(0.98); }
+        .btn-hover:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="font-body-md text-body-md pb-24">
+<!-- Single Shared Header (Persistent) -->
+<header class="fixed top-0 w-full z-[60] bg-background/80 backdrop-blur-[30px] border-b border-white/10 flex justify-between items-center px-container-margin h-20" id="main-header">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden hairline-border">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD79S32lweh_JH2KAd3WkQ6nrn533scad2BCjO504Yb5zAOctUoAytKwQ_2H77ybDcxsrh5vEiF0wbzUuRRMCz-Sy2diNqvNylcVbogGTS20AzU1O66Gz6qYc4YOS_kvIbV5rUuP6s12z9y7kqbEL0bBvFp9kjCuFtoB2hVWj7D-xG8zkCMYpRgRgbMMFvHHSCON4aPvFtpO6lCBcjPH9hroR4y59NvdjC7cEjh95u4KzaJfcJpXdFApeImwtZ4V6P8CJdNH_bXJW5g"/>
+</div>
+<div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest">HELLO, ALEX</p>
+<h1 class="font-display-lg-mobile text-2xl tracking-tighter text-on-surface leading-none">VOX</h1>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="hidden w-10 h-10 items-center justify-center glass-card rounded-full btn-hover transition-all" id="back-btn">
+<span class="material-symbols-outlined text-primary text-xl">arrow_back</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center glass-card rounded-full btn-hover transition-all">
+<span class="material-symbols-outlined text-primary text-xl">shopping_bag</span>
+</button>
+</div>
+</header>
+<div class="relative min-h-screen" id="screen-container">
+<!-- DASHBOARD SCREEN -->
+<main class="pt-24 px-container-margin space-y-stack-lg screen-transition" id="screen-dashboard">
+<section class="mt-4">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden glass-card group cursor-pointer">
+<img alt="Daily Inspiration" class="w-full h-full object-cover grayscale brightness-75" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvaJcxlHOgmkE8cmGBmyTBziOjXalYI-zkbyU8xFyvpJUyBlmpzImIoojTJifEwzrZhRrGnGBklFmd2QZ2zyk8617XIIpjEVPUAoFUMXeO98AqVXHqSgvYt0qXD0at-OorPp9UurX090LzUpHPNCiPFUhNFE2lh-GwX6HHOPgRw9HE9_dJcLXJPolgRbpU_zFUjKkjDXfew3MRs5aV2IUvL0G8La-LTGC5uWUsBOiYdEYTvzXaxiD8Oh2qFH3WmcWnVA2gVvFL83YC"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent flex flex-col justify-end p-6">
+<span class="font-label-sm text-xs text-tertiary mb-1 uppercase tracking-widest">Today's Focus</span>
+<h2 class="font-display-lg-mobile text-3xl text-on-surface mb-4">Your Daily Style<br/>Inspiration</h2>
+<button class="w-fit bg-on-surface text-background px-6 py-2.5 rounded-full font-label-sm text-xs btn-hover transition-all">EXPLORE EDITORIAL</button>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<h3 class="font-headline-md text-xl text-on-surface">Start New Styling</h3>
+<div class="grid grid-cols-1 gap-4">
+<button class="glass-card p-6 rounded-xl flex items-center gap-6 group hairline-border btn-hover ai-glow transition-all tap-active" onclick="navigateTo('preferences')">
+<div class="w-14 h-14 rounded-full bg-on-tertiary-container/10 border border-on-tertiary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl">add</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-lg">New Session</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant mt-0.5">AI-ASSISTED CURATION</p>
+</div>
+</button>
+<button class="glass-card p-6 rounded-xl flex items-center gap-6 group hairline-border btn-hover transition-all tap-active" onclick="navigateTo('preferences')">
+<div class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-3xl">upload</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-lg">Upload Photo</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant mt-0.5">ANALYZE YOUR PIECES</p>
+</div>
+</button>
+</div>
+</section>
+<section class="space-y-4 pb-12">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-xl text-on-surface">Trending Styles</h3>
+<button class="font-label-sm text-xs text-on-surface-variant">VIEW ALL</button>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar snap-x -mx-container-margin px-container-margin">
+<div class="snap-start flex-shrink-0 w-64">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden glass-card hairline-border mb-3">
+<img alt="Casual" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBi15dEyGY0pN8ZyNuzHgJUskQ8WS8cyEzqNqXt0D4Hk2yCSayUAYPISN5FYmesTnKMEEVuh1NqZxv4kWuUdaEqywfw1eb6dfp2ADGAZkhPnE42c74JOtQx-7-i22uAqDAaNsgsauH-Tl0jKNbxi6vGXagSswJA8y2dnw-y7xNlpXpTTe4YCNe4FnHjVwOptTShClDe57jcS7Wfs1R3GNbD0Qp9-nsxnJYQdD-NaNebCK6NSSZLFv60FQcv6D0Q2L6jV0ahGEjI8Eu"/>
+<div class="absolute top-3 left-3"><span class="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-[10px] border border-white/10">CASUAL</span></div>
+</div>
+<p class="font-body-lg text-base text-on-surface">Effortless Noir</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant">12.4k LOOKS</p>
+</div>
+<div class="snap-start flex-shrink-0 w-64">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden glass-card hairline-border mb-3">
+<img alt="Street" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGmqXW9dm5GW-UL_N553KAGdR9viOYyJiy4t7xkhOBk8zUskULecqs24TvlCTwrz2n6WWbN24_a_wt4h3ldLYXtNuDNuTbsxz_xoTCEApX7-TLAVz4XlVxzzikRkx0MP9AnEslsXrB8yWBLPSKpIyPg7glFNKfq6MqAKB5p37-vnqdRg6hTLxrH3Ua5GEXPaDtIrSVarLAOXhXM4yhp1tOnHWUY4GfnzR3uNbbNjPgWnnlho9zALWnVFY8PqZJlsdUcHLQh1wWC8_s"/>
+<div class="absolute top-3 left-3"><span class="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-[10px] border border-white/10">STREET</span></div>
+</div>
+<p class="font-body-lg text-base text-on-surface">Urban Tech-Reflex</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant">8.9k LOOKS</p>
+</div>
+</div>
+</section>
+</main>
+<!-- PREFERENCES SCREEN (Hidden by default) -->
+<main class="hidden pt-24 px-container-margin space-y-8 screen-transition" id="screen-preferences">
+<div class="space-y-2">
+<h2 class="font-display-lg-mobile text-3xl text-on-surface">Style Preferences</h2>
+<p class="text-on-surface-variant text-sm">Refine your AI curation parameters</p>
+</div>
+<section class="space-y-6">
+<div class="space-y-4">
+<label class="font-label-sm text-xs tracking-widest uppercase text-tertiary">Mood &amp; Aesthetic</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="glass-card p-4 rounded-xl border-primary bg-primary/10 text-center text-sm font-medium">MINIMALIST</button>
+<button class="glass-card p-4 rounded-xl text-center text-sm text-on-surface-variant">AVANT-GARDE</button>
+<button class="glass-card p-4 rounded-xl text-center text-sm text-on-surface-variant">TECHWEAR</button>
+<button class="glass-card p-4 rounded-xl text-center text-sm text-on-surface-variant">BRUTALIST</button>
+</div>
+</div>
+<div class="space-y-4">
+<label class="font-label-sm text-xs tracking-widest uppercase text-tertiary">Occasion Intensity</label>
+<input class="w-full accent-tertiary h-1 bg-surface-variant rounded-full appearance-none cursor-pointer" max="5" min="1" step="1" type="range"/>
+<div class="flex justify-between text-[10px] text-on-surface-variant uppercase tracking-tighter">
+<span>Understated</span>
+<span>Editorial</span>
+</div>
+</div>
+<div class="pt-8">
+<button class="w-full bg-on-tertiary-container text-white py-4 rounded-xl font-headline-md text-lg btn-hover ai-glow transition-all flex items-center justify-center gap-3" onclick="startProcessing()">
+<span>ANALYZE &amp; STYLE</span>
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+</div>
+</section>
+</main>
+<!-- PROCESSING SCREEN (Hidden by default) -->
+<main class="hidden fixed inset-0 z-50 bg-background flex flex-col items-center justify-center px-12 text-center" id="screen-processing">
+<div class="relative w-32 h-32 mb-8">
+<div class="absolute inset-0 border-4 border-tertiary/20 rounded-full"></div>
+<div class="absolute inset-0 border-4 border-t-tertiary rounded-full animate-spin"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-4xl animate-pulse">model_training</span>
+</div>
+</div>
+<h2 class="font-display-lg-mobile text-2xl text-on-surface mb-2">Architecting Couture</h2>
+<p class="text-on-surface-variant text-sm animate-pulse">AI is curating your personalized ensemble...</p>
+</main>
+<!-- RESULT SCREEN (Hidden by default) -->
+<main class="hidden pt-24 px-container-margin space-y-8 screen-transition" id="screen-result">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-card hairline-border ai-glow">
+<img alt="Result" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl2t4Jt-K3UJ7HSSCgELfrWMEFwMbVfvAOzz35TEdtQSyfrZ7gdkFmHRqVTUVgKewL0LhSc97pS0w9kuy5I3eYSZI9Jqe0t3fmBKYppYnEgMEZ3RjrP7GTz5PzIQWmiTdSusipCrqIseYd1hUcXW5LHV0Khzex6jtJZ65l1qqAr-ERq--vEM8-4mNejqCowEa46-o_uDBLQ79XhuB5zsozBM45ckhJ4dGhtzCxf2rNDQE3Wuob5Lpxe8NxPuUrpWBnJPieFYOJtOpL"/>
+<div class="absolute top-4 right-4">
+<span class="bg-black/60 backdrop-blur-md border border-white/10 px-4 py-1 rounded-full text-xs text-tertiary font-bold">98% MATCH</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-2xl text-on-surface">Obsidian Minimalist</h2>
+<p class="text-on-surface-variant">Editorial Look #402</p>
+</div>
+<button class="w-12 h-12 glass-card rounded-full flex items-center justify-center btn-hover transition-all" onclick="showToast()">
+<span class="material-symbols-outlined text-tertiary">bookmark_add</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-on-surface text-background py-4 rounded-xl font-label-sm text-xs tracking-widest uppercase btn-hover transition-all">ORDER PIECES</button>
+<button class="glass-card text-on-surface py-4 rounded-xl font-label-sm text-xs tracking-widest uppercase btn-hover transition-all">VIRTUAL TRY-ON</button>
+</div>
+</div>
+</main>
+<!-- SAVED SCREEN (Hidden by default) -->
+<main class="hidden pt-24 px-container-margin space-y-6 screen-transition" id="screen-saved">
+<h2 class="font-display-lg-mobile text-3xl text-on-surface">Saved Outfits</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2 tap-active cursor-pointer" onclick="navigateTo('result')">
+<div class="aspect-[3/4] rounded-xl overflow-hidden glass-card">
+<img alt="Outfit" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl2t4Jt-K3UJ7HSSCgELfrWMEFwMbVfvAOzz35TEdtQSyfrZ7gdkFmHRqVTUVgKewL0LhSc97pS0w9kuy5I3eYSZI9Jqe0t3fmBKYppYnEgMEZ3RjrP7GTz5PzIQWmiTdSusipCrqIseYd1hUcXW5LHV0Khzex6jtJZ65l1qqAr-ERq--vEM8-4mNejqCowEa46-o_uDBLQ79XhuB5zsozBM45ckhJ4dGhtzCxf2rNDQE3Wuob5Lpxe8NxPuUrpWBnJPieFYOJtOpL"/>
+</div>
+<p class="font-label-sm text-xs uppercase text-on-surface truncate">Obsidian Minimalist</p>
+</div>
+<!-- Empty slots -->
+<div class="aspect-[3/4] rounded-xl border border-white/10 flex flex-col items-center justify-center opacity-40">
+<span class="material-symbols-outlined">add</span>
+</div>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-[60] bg-black/40 backdrop-blur-2xl border-t border-white/10 flex justify-around items-center h-20 px-4 pb-safe">
+<button class="flex flex-col items-center justify-center transition-all duration-300 nav-active" id="nav-home" onclick="navigateTo('dashboard')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all duration-300" id="nav-generate" onclick="navigateTo('preferences')">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Stylist</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all duration-300" id="nav-saved" onclick="navigateTo('saved')">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all duration-300">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Trends</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all duration-300">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-tighter">Profile</span>
+</button>
+</nav>
+<!-- Toast Notification -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] bg-on-tertiary-container text-white px-6 py-3 rounded-full font-label-sm text-xs transition-all duration-500 opacity-0 pointer-events-none translate-y-4" id="toast">
+    SAVED TO COLLECTION!
+</div>
+<script>
+    const screens = ['dashboard', 'preferences', 'processing', 'result', 'saved'];
+    let currentScreen = 'dashboard';
+    const history = ['dashboard'];
+
+    function navigateTo(screenId, direction = 'forward') {
+        const prevScreen = currentScreen;
+        if (screenId === prevScreen) return;
+
+        // Transitions
+        const container = document.getElementById(`screen-${screenId}`);
+        const currentContainer = document.getElementById(`screen-${prevScreen}`);
+
+        // Cleanup prev
+        currentContainer.classList.add('hidden');
+        currentContainer.classList.remove('slide-left-active', 'slide-right-active', 'fade-scale-active');
+
+        // Setup next
+        container.classList.remove('hidden');
+        
+        if (direction === 'forward') {
+            container.classList.add('slide-left-enter');
+            setTimeout(() => {
+                container.classList.remove('slide-left-enter');
+                container.classList.add('slide-left-active');
+            }, 10);
+            history.push(screenId);
+        } else if (direction === 'backward') {
+            container.classList.add('slide-right-enter');
+            setTimeout(() => {
+                container.classList.remove('slide-right-enter');
+                container.classList.add('slide-right-active');
+            }, 10);
+        } else if (direction === 'fade') {
+            container.classList.add('fade-scale-enter');
+            setTimeout(() => {
+                container.classList.remove('fade-scale-enter');
+                container.classList.add('fade-scale-active');
+            }, 10);
+        }
+
+        currentScreen = screenId;
+        updateNavState();
+        updateHeader();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavState() {
+        const navIds = {
+            'dashboard': 'nav-home',
+            'preferences': 'nav-generate',
+            'saved': 'nav-saved'
+        };
+
+        // Reset all
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.classList.remove('nav-active');
+            btn.classList.add('text-white/40');
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        });
+
+        const activeId = navIds[currentScreen];
+        if (activeId) {
+            const activeBtn = document.getElementById(activeId);
+            activeBtn.classList.add('nav-active');
+            activeBtn.classList.remove('text-white/40');
+            const icon = activeBtn.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        }
+    }
+
+    function updateHeader() {
+        const backBtn = document.getElementById('back-btn');
+        if (currentScreen === 'dashboard') {
+            backBtn.classList.add('hidden');
+            backBtn.classList.remove('flex');
+        } else {
+            backBtn.classList.remove('hidden');
+            backBtn.classList.add('flex');
+            backBtn.onclick = () => {
+                history.pop();
+                const last = history[history.length - 1] || 'dashboard';
+                navigateTo(last, 'backward');
+            };
+        }
+    }
+
+    function startProcessing() {
+        navigateTo('processing', 'forward');
+        setTimeout(() => {
+            navigateTo('result', 'fade');
+        }, 3500);
+    }
+
+    function showToast() {
+        const toast = document.getElementById('toast');
+        toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3000);
+    }
+
+    // Initialize state
+    updateNavState();
+    updateHeader();
+</script>
+</body></html>
